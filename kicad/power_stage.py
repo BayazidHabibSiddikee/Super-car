@@ -18,18 +18,20 @@ right = [(8,'FB','FB'), (7,'MODE','GND'), (6,'EN','EN'), (5,'BOOT','BOOT')]
 pins = [(n,name,-15.24,i*5.08,0) for i,(n,name,_) in enumerate(left)]
 pins += [(n,name,15.24,i*5.08,180) for i,(n,name,_) in enumerate(right)]
 symbol('TPS563211',pins,12.7,22.86)
-part('U1','TPS563211','TPS563211 DRL',76.2,50.8,pins)
+part('U1','TPS563211','TPS563211DRLR',76.2,50.8,pins,
+     'Package_TO_SOT_SMD:SOT-583-8')
 for i,(_,_,net) in enumerate(left): label(net,60.96,round(50.8+i*5.08,2),180)
 for i,(_,_,net) in enumerate(right): label(net,91.44,round(50.8+i*5.08,2),0)
 
 two = [(1,'1',-5.08,0,0), (2,'2',5.08,0,180)]
 symbol('TwoPin',two,2.54,1.27)
 components = [
- ('C1','Input 22uF provisional','VIN_PROTECTED','GND'),
+ ('C1','Input 22uF 25V','VIN_PROTECTED','GND'),
+ ('C5','Input bypass 100nF 50V','VIN_PROTECTED','GND'),
  ('C2','Output 22uF 10V min','VOUT_5V','GND'),
  ('C4','Output 22uF 10V min','VOUT_5V','GND'),
  ('C3','Boot 100nF','BOOT','SW'),
- ('L1','4.7uH inductor provisional','SW','VOUT_5V'),
+ ('L1','4.7uH WE 74437349047','SW','VOUT_5V'),
  ('R1','73.2k 1pct provisional','VOUT_5V','FB'),
  ('R2','10k 1pct provisional','FB','GND'),
  ('R3','100k EN upper provisional','VIN_PROTECTED','EN'),
@@ -41,7 +43,15 @@ components = [
 for i,(ref,value,a,b) in enumerate(components):
     x = round(139.7+(i//5)*60.96,2)
     y = round(45.72+(i%5)*15.24,2)
-    part(ref,'TwoPin',value,x,y,two)
+    if ref in ('C1','C2','C4'):
+        footprint = 'Capacitor_SMD:C_0805_2012Metric'
+    elif ref in ('C3','C5'):
+        footprint = 'Capacitor_SMD:C_0603_1608Metric'
+    elif ref.startswith('R'):
+        footprint = 'Resistor_SMD:R_0603_1608Metric'
+    else:
+        footprint = ''  # exact inductor land pattern and connectors TBD
+    part(ref,'TwoPin',value,x,y,two,footprint)
     label(a,round(x-5.08,2),y,180)
     label(b,round(x+5.08,2),y,0)
 text_note('REVIEW ONLY - 5V buck study, components and layout incomplete',15,15)

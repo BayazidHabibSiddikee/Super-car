@@ -93,9 +93,9 @@ The schematic now uses TI table 8-2 nominal values for a 5 V output,
 L × C product to remain between 50 and 200 µH·µF. At exactly 4.7 µH, the
 total effective output capacitance must therefore be 10.64–42.55 µF. Actual
 inductor tolerance, DC bias, temperature and capacitor derating must be
-included. The inductor part and saturation rating remain unspecified. The
-22 µF input capacitor and 100 kΩ enable divider are placeholders pending a
-complete design. At 8.4 V the ideal divider puts EN at 4.2 V, before the
+included. The candidate inductor part and capacitor choices are listed in
+`power_stage_candidates.csv` for further verification. The enable divider
+remains a placeholder pending a complete design. At 8.4 V the ideal divider puts EN at 4.2 V, before the
 chip's internal currents and transients. The EN pin has a 5.5 V recommended
 maximum, so the divider and input protection must be checked together over
 all startup, fault and transient conditions. This divider is not a validated
@@ -114,3 +114,17 @@ This is a sizing illustration, not a selected component. TI recommends
 considering an inductor saturation rating at least as high as the switch
 current limit for a conservative design. Verify the actual limit and selected
 inductor's temperature and saturation curves before release.
+
+Candidate values and part numbers come from the [TI evaluation board BOM](https://www.ti.com/lit/ug/sluucc6a/sluucc6a.pdf)
+for the 3.3 V example, except for the 4.7 µH inductor, which is the 5 V
+value from the device datasheet in the same inductor family. The [Würth
+74437349047 datasheet](https://www.we-online.com/components/products/datasheet/74437349047.pdf)
+lists 4.7 µH ±20%, 7.5 A typical for 10% inductance reduction and 6.2 A
+for 40 K rise. Typical saturation data are not a guaranteed worst-case
+limit. Confirm tolerance, temperature, available current and the exact
+land pattern. The 22 µF 16 V output capacitor candidates must be checked
+for actual capacitance at 5 V bias across tolerance, temperature and aging
+against the required LC range. The 25 V input capacitor and 100 nF input
+bypass also need their effective capacitance and layout verified. The EVM
+uses a 3.3 V output and 2 oz copper, so its test results cannot certify this
+5 V design or a different board.

@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/home/bayazid/Documents/supercar/review/power_stage.kicad_sch</source>
-    <date>2026-12-21T22:11:24</date>
+    <date>2026-12-21T22:13:22</date>
     <tool>Eeschema 10.0.9</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -25,9 +25,10 @@
   </design>
   <components>
     <comp ref="C1">
-      <value>Input 22uF provisional</value>
+      <value>Input 22uF 25V</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
-        <field name="Footprint"/>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -47,8 +48,9 @@
     </comp>
     <comp ref="C2">
       <value>Output 22uF 10V min</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
-        <field name="Footprint"/>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -68,8 +70,9 @@
     </comp>
     <comp ref="C3">
       <value>Boot 100nF</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
       <fields>
-        <field name="Footprint"/>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -89,8 +92,9 @@
     </comp>
     <comp ref="C4">
       <value>Output 22uF 10V min</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
-        <field name="Footprint"/>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -99,6 +103,28 @@
       <property name="Sheetfile" value="power_stage.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
       <tstamps>5d0ea78c-0830-5a38-a096-39db76b3a309</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C5">
+      <value>Input bypass 100nF 50V</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PowerSupply" part="TwoPin" description=""/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="power_stage.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>702aeb36-7a27-59bd-9f1c-66fe4ca50266</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -172,7 +198,7 @@
       </units>
     </comp>
     <comp ref="L1">
-      <value>4.7uH inductor provisional</value>
+      <value>4.7uH WE 74437349047</value>
       <fields>
         <field name="Footprint"/>
         <field name="Datasheet"/>
@@ -194,8 +220,9 @@
     </comp>
     <comp ref="R1">
       <value>73.2k 1pct provisional</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
       <fields>
-        <field name="Footprint"/>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -215,8 +242,9 @@
     </comp>
     <comp ref="R2">
       <value>10k 1pct provisional</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
       <fields>
-        <field name="Footprint"/>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -236,8 +264,9 @@
     </comp>
     <comp ref="R3">
       <value>100k EN upper provisional</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
       <fields>
-        <field name="Footprint"/>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -257,8 +286,9 @@
     </comp>
     <comp ref="R4">
       <value>100k EN lower provisional</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
       <fields>
-        <field name="Footprint"/>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -278,8 +308,9 @@
     </comp>
     <comp ref="R5">
       <value>100k PG pullup provisional</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
       <fields>
-        <field name="Footprint"/>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -298,9 +329,10 @@
       </units>
     </comp>
     <comp ref="U1">
-      <value>TPS563211 DRL</value>
+      <value>TPS563211DRLR</value>
+      <footprint>Package_TO_SOT_SMD:SOT-583-8</footprint>
       <fields>
-        <field name="Footprint"/>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-583-8</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -383,6 +415,7 @@
       <node ref="C1" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="C2" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="C4" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C5" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="J1" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="J2" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="J3" pin="2" pinfunction="2_2" pintype="passive"/>
@@ -403,6 +436,7 @@
     </net>
     <net code="7" name="VIN_PROTECTED" class="Default">
       <node ref="C1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C5" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="J1" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="R3" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="2" pinfunction="VIN_2" pintype="passive"/>

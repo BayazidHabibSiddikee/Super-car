@@ -1,0 +1,10 @@
+Reference,Value,Manufacturer,Part number,Footprint,Status
+U1,3A buck,Texas Instruments,TPS563211DRLR,Package_TO_SOT_SMD:SOT-583-8,Candidate verify land pattern and thermal
+L1,4.7uH,Wurth Elektronik,74437349047,TBD,Candidate verify footprint and saturation
+C1,22uF 25V X5R,Murata,GRM21BR61E226ME44L,Capacitor_SMD:C_0805_2012Metric,Candidate verify effective input capacitance
+C2 C4,22uF 16V X5R,Murata,GRM21BR61C226ME44L,Capacitor_SMD:C_0805_2012Metric,Candidate verify effective output capacitance at 5V
+C3 C5,100nF 50V X7R,Wurth Elektronik,885012206095,Capacitor_SMD:C_0603_1608Metric,Candidate verify land pattern
+R1,73.2k 1%,TBD,TBD,Resistor_SMD:R_0603_1608Metric,Provisional
+R2,10k 1%,TBD,TBD,Resistor_SMD:R_0603_1608Metric,Provisional
+R3 R4 R5,100k 1%,TBD,TBD,Resistor_SMD:R_0603_1608Metric,Provisional
+J1 J2 J3,TBD,TBD,TBD,TBD,Not selected
