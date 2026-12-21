@@ -105,5 +105,13 @@ for symbol in children(sch,'symbol'):
             key = ref+'.'+attr(pin,'number')[0]
             pos = round(x+dx,4),round(y-dy,4)
             pinmap[key] = terminals.pop(pos) or key
-assert not terminals and pinmap==pads, set(pinmap.items())^set(pads.items())
+for pin, net in pinmap.items():
+    if net == pin:  # schematic no-connect marker
+        ref, number = pin.split('.')
+        expected = f'unconnected-({ref}-Pad{number})'
+        assert pads[pin] == expected
+        assert sum(name == expected for name, _, _ in items) == 1
+    else:
+        assert pads[pin] == net, (pin, net, pads[pin])
+assert not terminals and pinmap.keys() == pads.keys()
 print('All 57 schematic pin labels and no-connects match the PCB.')

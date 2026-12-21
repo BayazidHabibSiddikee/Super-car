@@ -159,8 +159,8 @@ their pad counts differ. Run `python3 kicad/carrier_v4.py` and
 with the KiCad Python environment to rebuild the libraries.
 
 With the project tables present, KiCad 10 reports zero ERC violations, zero
-ordinary DRC violations and no unconnected pads. Three schematic parity
-warnings remain on J2 pins 1, 2 and 5, which are intentionally unconnected on
-the schematic and have no PCB net. These warnings require further review.
+ordinary DRC violations and no unconnected pads. J2 pins 1, 2 and 5 have separate single-pad nets matching the schematic
+no-connect markers. The independent checker verifies that none has a track.
+The latest KiCad run also reports zero schematic parity issues.
 The carrier remains a draft and does not include the motor, power or audio
 circuits needed for the complete car.

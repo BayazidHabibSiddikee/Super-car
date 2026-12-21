@@ -40,9 +40,12 @@ def row(ref, x, signals, socket=False):
     for i,sig in enumerate(signals):
         if sig is None:
             continue
+        # KiCad's schematic netlist assigns each no-connect pin its own net.
+        # These nets contain a single pad and must never receive a track.
+        board_net = sig if sig else f'unconnected-({ref}-Pad{i+1})'
         shape = 'rect' if i == 0 else 'circle'
         pads.append(f'(pad "{i+1}" thru_hole {shape} (at 0 {round(i*2.54,2)}) '
-                    f'(size 1.85 1.85) (drill 1.05) (layers "*.Cu" "*.Mask") (net {net(sig)} "{sig}"))')
+                    f'(size 1.85 1.85) (drill 1.05) (layers "*.Cu" "*.Mask") (net {net(board_net)} "{board_net}"))')
         schedule.append((ref,i+1,sig or 'NC',x,point(i)))
     fp(ref,'Socket_1x08' if socket else ('WirePads_8' if ref == 'J3' else 'WirePads_5'),x,point(0),pads)
 

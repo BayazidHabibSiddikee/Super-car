@@ -1,21 +1,12 @@
 ** Drc report for carrier_v4.kicad_pcb **
-** Created on 2026-12-21T21:55:47 **
+** Created on 2026-12-21T21:57:15 **
 ** Report includes: Errors, Warnings **
 
 ** Found 0 DRC violations **
 
 ** Found 0 unconnected pads **
 
-** Found 3 Footprint errors **
-[net_conflict]: Pad missing net given by schematic (unconnected-(J2-Pad1))
-    Local override; warning
-    @(27.4300 mm, 7.3300 mm): PTH pad 1 [<no net>] of J2
-[net_conflict]: Pad missing net given by schematic (unconnected-(J2-Pad2))
-    Local override; warning
-    @(27.4300 mm, 9.8700 mm): PTH pad 2 [<no net>] of J2
-[net_conflict]: Pad missing net given by schematic (unconnected-(J2-Pad5))
-    Local override; warning
-    @(27.4300 mm, 17.4900 mm): PTH pad 5 [<no net>] of J2
+** Found 0 Footprint errors **
 
 ** Ignored checks **
     - Footprint has no courtyard defined
