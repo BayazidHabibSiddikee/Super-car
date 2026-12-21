@@ -2,26 +2,6 @@
   "invalid": [],
   "intersections": [
     [
-      "Socket_J1",
-      "Integrated_PCB_52x75",
-      0.33341
-    ],
-    [
-      "Socket_J1",
-      "JQ6500_Ref",
-      1.8415
-    ],
-    [
-      "Socket_J2",
-      "Integrated_PCB_52x75",
-      0.53722
-    ],
-    [
-      "Socket_J2",
-      "MH_M18_Ref",
-      1.8415
-    ],
-    [
       "Integrated_PCB_52x75",
       "MH_M18_Ref",
       472.61933

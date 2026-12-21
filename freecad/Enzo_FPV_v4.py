@@ -369,7 +369,9 @@ def build_electronics_ref():
         deck = deck.cut(cyl(0.85, DECK_Z1-DECK_Z0+0.2, x, y, DECK_Z0-0.1))
     # The carrier CSV was retired; use the connector positions on the delivered PCB.
     for ref, x in (("J1", -11.43), ("J2", 11.43)):
-        add(g_elec, "Socket_"+ref, box(x-1.27,x+1.27,98.0,117.0,
+        # KiCad footprints are at y=30.33 mm; their eight pads span +17.78 mm.
+        # STEP-to-car transform is y_car=137-y_KiCad.
+        add(g_elec, "Socket_"+ref, box(x-1.27,x+1.27,88.89,106.67,
             board_top,pcb_z+10.1))
     add(g_elec, "Electronics_Deck", deck, (0.1, 0.45, 0.25))
     add(g_elec, "Integrated_PCB_52x75", board, (0.05, 0.35, 0.15), 20)
