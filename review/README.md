@@ -149,3 +149,18 @@ for the outer layers. Confirm the final stackup and tolerances with the
 manufacturer. The board-only solid omits the outer layers in collision checks.
 Hole-position checks do not establish fastener clearance, solder-joint
 clearance, board functionality, or assembly readiness.
+
+## Project libraries
+
+The carrier schematic and board use the local `Supercar.kicad_sym` and
+`Supercar.pretty` libraries. The two wire-pad footprints are separate because
+their pad counts differ. Run `python3 kicad/carrier_v4.py` and
+`python3 kicad/schematic_v4.py`, then run `kicad/export_review_footprints.py`
+with the KiCad Python environment to rebuild the libraries.
+
+With the project tables present, KiCad 10 reports zero ERC violations, zero
+ordinary DRC violations and no unconnected pads. Three schematic parity
+warnings remain on J2 pins 1, 2 and 5, which are intentionally unconnected on
+the schematic and have no PCB net. These warnings require further review.
+The carrier remains a draft and does not include the motor, power or audio
+circuits needed for the complete car.

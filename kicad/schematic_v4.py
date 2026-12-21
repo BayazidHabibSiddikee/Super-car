@@ -73,7 +73,7 @@ for j,row in enumerate(rows):
     pins={i+1:(5.08,round(i*5.08,2),180) for i,s in enumerate(row) if s is not None}
     kind='J'+str(j+1)
     symbol(kind,pins,rect(-2.54,2,2.54,-37.56))
-    part(kind,kind,'Socket_1x08' if j<2 else 'WirePads',x,30.48,pins)
+    part(kind,kind,'Socket_1x08' if j<2 else ('WirePads_8' if j == 2 else 'WirePads_5'),x,30.48,pins)
     for n,(_,dy,_) in pins.items():
         label(row[n-1],round(x+5.08,2),round(30.48+dy,2))
 caption('Series resistors',20.32,78.74)
@@ -101,3 +101,10 @@ out.write_text(f'''(kicad_sch (version 20231120) (generator "eeschema")
 {" ".join(items)}
 (sheet_instances (path "/" (page "1"))))
 ''')
+library = '\n'.join(s.replace('(symbol "Supercar:', '(symbol "', 1) for s in lib)
+(out.parent/'Supercar.kicad_sym').write_text(
+    f'(kicad_symbol_lib (version 20231120) (generator "eeschema")\n{library}\n)\n')
+
+# Keep generated text stable and free of whitespace-only lines.
+for path in (out, out.parent / 'Supercar.kicad_sym'):
+    path.write_text('\n'.join(line.rstrip() for line in path.read_text().splitlines()) + '\n')

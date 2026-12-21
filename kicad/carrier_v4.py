@@ -44,7 +44,7 @@ def row(ref, x, signals, socket=False):
         pads.append(f'(pad "{i+1}" thru_hole {shape} (at 0 {round(i*2.54,2)}) '
                     f'(size 1.85 1.85) (drill 1.05) (layers "*.Cu" "*.Mask") (net {net(sig)} "{sig}"))')
         schedule.append((ref,i+1,sig or 'NC',x,point(i)))
-    fp(ref,'Socket_1x08' if socket else 'WirePads',x,point(0),pads)
+    fp(ref,'Socket_1x08' if socket else ('WirePads_8' if ref == 'J3' else 'WirePads_5'),x,point(0),pads)
 
 
 def passive(ref, value, a, b, x1,y1,x2,y2):

@@ -1,0 +1,3 @@
+(fp_lib_table
+  (lib (name "Supercar") (type "KiCad") (uri "${KIPRJMOD}/Supercar.pretty") (options "") (descr "Controller study footprints"))
+)
