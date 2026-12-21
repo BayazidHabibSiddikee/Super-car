@@ -76,3 +76,27 @@ against the selected package drawing. Motor supply, reverse polarity, fusing,
 regulator, decoupling for the complete system and the PCB layout are absent.
 KiCad ERC verifies symbol connections, not voltage ratings, current capacity,
 thermal performance or physical operation.
+
+## Provisional 5 V supply schematic
+
+`power_stage.kicad_sch` studies TI's TPS563211, a synchronous 3 A buck
+converter with a 4.2–18 V input range and a listed 98% maximum duty cycle.
+This is a candidate for the proposed 2S range, not a tested solution. See
+[TI's datasheet](https://www.ti.com/lit/ds/symlink/tps563211.pdf) for limits,
+selection and layout guidance. The 73.2 kΩ/10 kΩ feedback divider gives
+4.992 V nominal at the 0.6 V reference. MODE is grounded for Eco mode and
+power-good operation. PG is pulled to the 5 V rail and must be level-shifted
+before connection to any ESP32 3.3 V GPIO.
+
+The inductor value and rating are deliberately unspecified. The 22 µF input
+and output capacitors and 100 kΩ enable divider are placeholders pending a
+complete design. At 8.4 V the ideal divider puts EN at 4.2 V, before the
+chip's internal currents and transients. The EN pin has a 5.5 V recommended
+maximum, so the divider and input protection must be checked together over
+all startup, fault and transient conditions. This divider is not a validated
+2S undervoltage cutoff. The schematic assumes an external protected pack and
+omits reverse-polarity protection, switch, fuse, selected passive footprints,
+thermal layout and full-system decoupling. In particular, capacitor DC-bias
+derating, loop stability, ripple, startup and 5 V rail excursions under servo
+and camera load remain unverified. ERC and netlist checks prove connectivity,
+not a safe or functioning regulator. Do not build this schematic as-is.

@@ -18,6 +18,12 @@ if flatpak info org.kicad.KiCad >/dev/null 2>&1; then
     else
         status=1
     fi
+    cli sch erc --exit-code-violations --output review/power_stage.erc review/power_stage.kicad_sch || status=1
+    if cli sch export netlist --format kicadxml --output review/power_stage.xml review/power_stage.kicad_sch; then
+        python3 review/check_power_stage.py || status=1
+    else
+        status=1
+    fi
     cli pcb export step --board-only --force --output review/carrier_v4_board.step review/carrier_v4.kicad_pcb || status=1
 else
     echo 'KiCad is unavailable' >&2

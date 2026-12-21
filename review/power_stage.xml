@@ -1,0 +1,396 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/home/bayazid/Documents/supercar/review/power_stage.kicad_sch</source>
+    <date>2026-12-21T22:09:53</date>
+    <tool>Eeschema 10.0.9</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title/>
+        <company/>
+        <rev/>
+        <date/>
+        <source>power_stage.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>Input 22uF provisional</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PowerSupply" part="TwoPin" description=""/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="power_stage.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c385399a-5c6a-5ded-9422-1f0482afbd8b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C2">
+      <value>Output 22uF provisional</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PowerSupply" part="TwoPin" description=""/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="power_stage.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e5299a10-843a-54ec-a722-9ee5d91864d7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C3">
+      <value>Boot 100nF</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PowerSupply" part="TwoPin" description=""/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="power_stage.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>577c6152-e720-5d12-8acc-ea30b922c7cd</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J1">
+      <value>Protected battery</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PowerSupply" part="TwoPin" description=""/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="power_stage.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0e5e8aff-ea1c-59e6-aba8-2b3db1d5dc44</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J2">
+      <value>5V output</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PowerSupply" part="TwoPin" description=""/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="power_stage.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b11703a5-18f5-58ed-893c-67c1f6218e77</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J3">
+      <value>Power good 5V logic</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PowerSupply" part="TwoPin" description=""/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="power_stage.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b719cca6-5325-5b39-ae3c-33b8cb12b12c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="L1">
+      <value>Inductor TBD</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PowerSupply" part="TwoPin" description=""/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="power_stage.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7eb30612-cc1e-5e3a-85a0-e4fc76c38c73</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R1">
+      <value>73.2k 1pct provisional</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PowerSupply" part="TwoPin" description=""/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="power_stage.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a837234b-1f25-57a0-a45f-5d86a1bdad70</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R2">
+      <value>10k 1pct provisional</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PowerSupply" part="TwoPin" description=""/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="power_stage.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>01f8f7e5-5102-573f-90b0-56b5bb3e49fa</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R3">
+      <value>100k EN upper provisional</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PowerSupply" part="TwoPin" description=""/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="power_stage.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>617db076-9023-51c0-8637-506323bb2b44</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R4">
+      <value>100k EN lower provisional</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PowerSupply" part="TwoPin" description=""/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="power_stage.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f55b8073-3696-519c-a83c-7f630dda2570</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R5">
+      <value>100k PG pullup provisional</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PowerSupply" part="TwoPin" description=""/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="power_stage.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>31045150-0f2b-5605-a858-3971649368c7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U1">
+      <value>TPS563211 DRL</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PowerSupply" part="TPS563211" description=""/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="power_stage.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5b5bc28e-cd01-53d2-9558-541cc2dbd5bb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="8"/>
+            <pin num="7"/>
+            <pin num="6"/>
+            <pin num="5"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="PowerSupply" part="TPS563211">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TPS563211</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="PG_SS" type="passive"/>
+        <pin num="2" name="VIN" type="passive"/>
+        <pin num="3" name="SW" type="passive"/>
+        <pin num="4" name="GND" type="passive"/>
+        <pin num="5" name="BOOT" type="passive"/>
+        <pin num="6" name="EN" type="passive"/>
+        <pin num="7" name="MODE" type="passive"/>
+        <pin num="8" name="FB" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="PowerSupply" part="TwoPin">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TwoPin</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="PowerSupply">
+      <uri>${KIPRJMOD}/PowerSupply.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="BOOT" class="Default">
+      <node ref="C3" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U1" pin="5" pinfunction="BOOT_5" pintype="passive"/>
+    </net>
+    <net code="2" name="EN" class="Default">
+      <node ref="R3" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R4" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U1" pin="6" pinfunction="EN_6" pintype="passive"/>
+    </net>
+    <net code="3" name="FB" class="Default">
+      <node ref="R1" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R2" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U1" pin="8" pinfunction="FB_8" pintype="passive"/>
+    </net>
+    <net code="4" name="GND" class="Default">
+      <node ref="C1" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C2" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="J1" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="J2" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="J3" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R2" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R4" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U1" pin="4" pinfunction="GND_4" pintype="passive"/>
+      <node ref="U1" pin="7" pinfunction="MODE_7" pintype="passive"/>
+    </net>
+    <net code="5" name="PG_5V" class="Default">
+      <node ref="J3" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R5" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U1" pin="1" pinfunction="PG_SS_1" pintype="passive"/>
+    </net>
+    <net code="6" name="SW" class="Default">
+      <node ref="C3" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="L1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U1" pin="3" pinfunction="SW_3" pintype="passive"/>
+    </net>
+    <net code="7" name="VIN_PROTECTED" class="Default">
+      <node ref="C1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="J1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R3" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U1" pin="2" pinfunction="VIN_2" pintype="passive"/>
+    </net>
+    <net code="8" name="VOUT_5V" class="Default">
+      <node ref="C2" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="J2" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="L1" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R5" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+  </nets>
+</export>
