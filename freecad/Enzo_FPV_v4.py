@@ -317,8 +317,10 @@ def build_electronics_ref():
     bounds = board.BoundBox
     if abs(bounds.XLength-32) > 0.01 or abs(bounds.YLength-46) > 0.01:
         raise ValueError("Unexpected carrier STEP dimensions")
-    board.translate(V(-16, 114, pcb_z))
-    board_top = pcb_z + bounds.ZLength
+    # The board-only STEP omits copper and solder mask. The corresponding
+    # layered export extends 0.05 mm below and above this substrate.
+    board.translate(V(-16, 114, pcb_z + 0.05))
+    board_top = pcb_z + 0.05 + bounds.ZLength + 0.05
     for sx in (-13.5, 13.5):
         for sy in (70.5, 111.5):
             deck = deck.fuse(cyl(2.3, 1.5, sx, sy, DECK_Z1))

@@ -142,7 +142,10 @@ and the four mounting holes at their expected coordinates. The export does
 not contain mounted component models. The ESP32-CAM and sockets remain
 simplified placeholders.
 
-The STEP export measures 1.51 mm thick, while the KiCad board general setting
-states 1.6 mm. The stackup and manufacturer specification need reconciliation.
+The board-only STEP substrate measures 1.51 mm thick. A KiCad STEP export
+including copper, pads and solder mask measures 1.61 mm overall. The model
+seats the substrate 0.05 mm above the bosses and allows 0.05 mm above it
+for the outer layers. Confirm the final stackup and tolerances with the
+manufacturer. The board-only solid omits the outer layers in collision checks.
 Hole-position checks do not establish fastener clearance, solder-joint
 clearance, board functionality, or assembly readiness.
