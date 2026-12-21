@@ -2,13 +2,16 @@
 # Ferrari Enzo FPV RC car  --  v4 FIT STUDY (body, glass, camera, lamps, chassis, steering, wheels, electronics, audio)   FreeCAD 1.x macro
 # Scale ~1:22.4 (210 x 91 x 51.5 mm) so that 34 mm off-the-shelf N20 wheels are scale-correct.
 # Axes: X = left/right, Y = rear(0) -> nose(210), Z = up (ground = 0).
-import math, csv
+import math, csv, os
 import FreeCAD as App
 import Part
 from FreeCAD import Vector as V
 
 doc = App.newDocument("Enzo_FPV_v4")
 PARTS = {}
+suffix = os.environ.get("SUPERCAR_VARIANT", "dual")
+if suffix not in ("single", "dual"):
+    raise ValueError("Unknown motor variant")
 
 # ---------------------------------------------------------------- parameters
 L = 210.0
@@ -246,6 +249,11 @@ def build_chassis():
         # front fork: two pillars + upper bridge, kingpin hangs from the bridge
         xa, xb = sorted((sg * 16.0, sg * 19.0))
         ch = ch.fuse(box(xa, xb, 162, 172, PLATE_Z1, 27.8))
+    if suffix == "single":
+        # Web and blind bore hold the non-driven rear wheel's 2 mm axle.
+        support = box(-29.0, -23.0, 45.0, 53.0, PLATE_Z1, 20.0)
+        support = support.cut(cyl(1.1, 5.0, -29.1, AX_R, WZ, (1, 0, 0)))
+        ch = ch.fuse(support)
     br = box(-26.5, 26.5, 162, 172, 27.8, 30.3)
     # Lower the center of the bridge to clear the underside of the hood.
     br = br.cut(box(-23, 23, 167, 173, 29.4, 31))
@@ -291,12 +299,18 @@ def build_wheels():
         for sg, s in ((-1, "L"), (1, "R")):
             base = V(sg * W_IN, y, WZ); d = V(sg, 0, 0)
             tyre = Part.makeCylinder(WR, WW, base, d).cut(Part.makeCylinder(11.0, WW, base, d))
-            hub = Part.makeCylinder(11.0, WW, base, d).cut(Part.makeCylinder(1.5, WW, base, d))
+            bore = 1.2 if suffix == "single" and nm == "Rear" and s == "L" else 1.5
+            hub = Part.makeCylinder(11.0, WW, base, d).cut(Part.makeCylinder(bore, WW, base, d))
             add(g_wheel, "Tyre_%s_%s" % (nm, s), tyre, (0.1, 0.1, 0.11))
             add(g_wheel, "Hub_%s_%s" % (nm, s), hub, (0.85, 0.72, 0.1))
 
 def build_drivetrain_ref():
     for sg, s in ((-1, "L"), (1, "R")):
+        if suffix == "single" and s == "L":
+            # Axle is a separate 2 mm rod. Retention is still to be selected.
+            axle = cyl(1.0, 20.0, -26.0, AX_R, WZ, (-1, 0, 0))
+            add(g_drive, "Rear_Left_Axle_Ref", axle, (0.6, 0.6, 0.65))
+            continue
         xa, xb = sorted((sg * 1.5, sg * 26.5))
         m = box(xa, xb, AX_R - 6.075, AX_R + 6.075, WZ - 5.075, WZ + 5.075)
         m = m.fuse(cyl(1.5, 13.0, sg * 26.5, AX_R, WZ, (sg, 0, 0)))
@@ -469,16 +483,10 @@ def audit():
     with open(os.path.join(root,"review","fit_"+suffix+".json"),"w") as f:
         json.dump(results,f,indent=2)
 
-import os
 root = os.getcwd()
 for fn in (build_body,build_chassis,build_steering,build_wheels,build_drivetrain_ref,
            build_electronics_ref,build_audio,build_camera_and_lamps):
     fn()
 doc.recompute()
-suffix = os.environ.get("SUPERCAR_VARIANT", "dual")
-if suffix == "single":
-    PARTS.pop("N20_Motor_L", None)
-    obj = doc.getObject("N20_Motor_L")
-    if obj: doc.removeObject(obj.Name)
 doc.saveAs(os.path.join(root,"review","Enzo_"+suffix+"_motor.FCStd"))
 audit()

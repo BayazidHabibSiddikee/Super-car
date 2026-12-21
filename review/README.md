@@ -117,8 +117,10 @@ the shell in the nominal geometry. The PCB stand-offs
 are 1.5 mm high. Check solder protrusions and fasteners before assembly.
 The six sampled steering poses report no intersections. These results do not
 establish continuous-motion clearance, physical fit, camera view or function.
-The single-motor model removes one motor placeholder and still needs a complete
-single-motor axle and drive design.
+The single-motor model uses the right motor to drive its wheel. It now has a
+2 mm fixed stub axle and chassis support for the free-spinning left wheel.
+The axle retention, wheel retainer, actual motor coupling and durability still
+need a physical design and test.
 
 The verification script returns a nonzero exit status when KiCad reports
 violations, a CAD calculation fails, or a model contains overlapping solids.
@@ -165,3 +167,10 @@ no-connect markers. The independent checker verifies that none has a track.
 The latest KiCad run also reports zero schematic parity issues.
 The carrier remains a draft and does not include the motor, power or audio
 circuits needed for the complete car.
+
+The single-motor stub axle assumes a 2 mm metal rod, a 2.2 mm blind support
+bore and a 2.4 mm wheel bore. The nominal radial clearances are 0.1 mm at the
+support and 0.2 mm at the hub. The model has no axle fixing, washer or wheel
+retainer yet. The wheel runs directly on the rod with no modeled bearing.
+Actual hardware, printed-hole accuracy, wear and motor shaft coupling must be
+checked before this can be treated as a buildable drivetrain.

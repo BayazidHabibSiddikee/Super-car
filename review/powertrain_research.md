@@ -49,7 +49,7 @@ proof it can continuously survive an unknown stall. One firmware forward and
 one reverse GPIO can control both bridges together, but independent speed or
 torque control needs more control signals and firmware changes.
 
-The proposed single-motor chassis still needs a real axle, bearing and drive
-connection. The existing one-motor rendering removes a motor placeholder and
-does not prove a functioning drive. Both chassis options and the PCB require
+The single-motor chassis now has a 2 mm stub-axle placeholder and support for
+the undriven wheel. Its retention, bearing surface and motor-to-wheel coupling
+remain unverified and it does not prove a functioning drive. Both chassis options and the PCB require
 new electrical and mechanical design work followed by prototype testing.
