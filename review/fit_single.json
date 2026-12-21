@@ -1,30 +1,11 @@
 {
   "invalid": [],
-  "intersections": [
-    [
-      "Rocker_Side_R",
-      "Body_Shell",
-      498.99156
-    ],
-    [
-      "Rocker_Side_L",
-      "Body_Shell",
-      498.99156
-    ],
-    [
-      "Rear_Racing_Wing",
-      "Body_Shell",
-      92.90559
-    ]
-  ],
+  "intersections": [],
   "failed": [],
   "solids": {
     "Windshield_Glass": 1,
     "Side_Glass_R": 1,
-    "Rocker_Side_R": 1,
     "Side_Glass_L": 1,
-    "Rocker_Side_L": 1,
-    "Rear_Racing_Wing": 1,
     "Headlight_Lens_R": 1,
     "Headlight_Bucket_R": 1,
     "Headlight_Lens_L": 1,

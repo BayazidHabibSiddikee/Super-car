@@ -207,6 +207,14 @@ def build_body():
             boss = box(xa, xb, yc - 5, yc + 5, 5.5, 12.0)
             shell = shell.fuse(boss)
             shell = shell.cut(cyl(0.9, 6, sg * 34.5, yc, 5.5))
+    # The rockers and wing are structural parts of the printed shell. Fuse
+    # them so the model represents one body instead of overlapping objects.
+    for name in ("Rocker_Side_R", "Rocker_Side_L", "Rear_Racing_Wing"):
+        shell = shell.fuse(PARTS.pop(name))
+        doc.removeObject(name)
+    shell = shell.removeSplitter()
+    if not shell.isValid() or len(shell.Solids) != 1:
+        raise ValueError("Body shell and integrated trim do not form one valid solid")
     add(g_body, "Body_Shell", shell, (0.85, 0.08, 0.08))
 
     ex = None

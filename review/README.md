@@ -109,10 +109,11 @@ modelled. Camera and ribbon measurements are assumptions. The housing is a
 separate part and its mounting method remains to be designed.
 
 The latest FreeCAD boolean checks are in `fit_single.json` and `fit_dual.json`.
-Neither reports a camera intersection. Each reports three remaining overlaps
-where the rocker panels and rear wing meet the body. Those separate parts need
-an attachment design. The ESP32-CAM placeholder, chassis, lamp housings and
-exhaust no longer overlap the shell in the nominal geometry. The PCB stand-offs
+Neither reports a camera intersection or other stationary overlaps. The rocker
+panels and rear wing are fused into the shell as one solid, sharing its body
+color. The integrated wing needs print supports and its strength is untested.
+The ESP32-CAM placeholder, chassis, lamp housings and exhaust do not overlap
+the shell in the nominal geometry. The PCB stand-offs
 are 1.5 mm high. Check solder protrusions and fasteners before assembly.
 The six sampled steering poses report no intersections. These results do not
 establish continuous-motion clearance, physical fit, camera view or function.
