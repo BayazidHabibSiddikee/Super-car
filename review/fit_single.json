@@ -19,12 +19,12 @@
     [
       "Headlight_Bucket_R",
       "Body_Shell",
-      40.19702
+      72.20207
     ],
     [
       "Headlight_Bucket_L",
       "Body_Shell",
-      40.19702
+      72.20207
     ],
     [
       "Body_Shell",
@@ -88,35 +88,11 @@
     "Tail_Lens_L": 1
   },
   "steering": {
-    "-18": [
-      [
-        "Tyre_Front_L",
-        "Headlight_Bucket_L",
-        2.55083
-      ]
-    ],
-    "-12": [
-      [
-        "Tyre_Front_L",
-        "Headlight_Bucket_L",
-        0.05532
-      ]
-    ],
+    "-18": [],
+    "-12": [],
     "-6": [],
     "6": [],
-    "12": [
-      [
-        "Tyre_Front_R",
-        "Headlight_Bucket_R",
-        0.12242
-      ]
-    ],
-    "18": [
-      [
-        "Tyre_Front_R",
-        "Headlight_Bucket_R",
-        3.86365
-      ]
-    ]
+    "12": [],
+    "18": []
   }
 }

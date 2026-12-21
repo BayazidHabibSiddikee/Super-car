@@ -110,8 +110,8 @@ separate part and its mounting method remains to be designed.
 
 The latest FreeCAD boolean checks are in `fit_single.json` and `fit_dual.json`.
 Neither reports a camera intersection. Each reports eight other overlaps,
-including the ESP32-CAM placeholder against the body, and wheel intersections
-with the headlight buckets at steering angles of 12 and 18 degrees. These
-results do not establish physical fit, clearance, camera view or function.
+including the ESP32-CAM placeholder against the body, The headlight housings were moved 5 mm toward the center, and the six sampled
+steering poses now report no intersections. These results do not establish
+continuous-motion clearance, physical fit, camera view or function.
 The single-motor model removes one motor placeholder and still needs a complete
 single-motor axle and drive design.

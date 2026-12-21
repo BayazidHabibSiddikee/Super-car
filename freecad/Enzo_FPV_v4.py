@@ -172,7 +172,8 @@ def build_body():
     phi = math.degrees(math.atan2(9.0, 14.0))
     rot = App.Rotation(V(1, 0, 0), -phi)
     for sg, tag in ((1, "R"), (-1, "L")):
-        cx = sg * 27.0
+        # Keep the lamp housings clear of the front tyres during steering.
+        cx = sg * 22.0
         def place(sh, cx=cx):
             sh.rotate(V(0, 0, 0), V(1, 0, 0), -phi)
             sh.translate(V(cx, 184.0, 35.0))
