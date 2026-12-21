@@ -1,5 +1,7 @@
 # Hardware Architecture
 
+> **Design hold:** The original motor and power specifications are unverified. See the [powertrain review](../review/powertrain_research.md) before selecting or ordering parts.
+
 Extracted from `super car.pdf`. Single-chip ESP32-CAM design with isolated power rails to prevent camera brownouts under motor/servo load.
 
 ## System Topology

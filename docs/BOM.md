@@ -1,5 +1,7 @@
 # Bill of Materials (BOM)
 
+> **Design hold:** The original motor and power specifications are unverified. See the [powertrain review](../review/powertrain_research.md) before selecting or ordering parts.
+
 Source: `super car.pdf` complete BOM section. Standardized on 0805 SMD passives for hand-soldering or JLCPCB/PCBWay turnkey assembly.
 
 ## 1. Carrier PCB Electronic Components (per board)
