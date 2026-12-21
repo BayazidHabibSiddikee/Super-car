@@ -138,3 +138,24 @@ wire according to [JST](https://www.jst-mfg.com/product/pdf/eng/eXH.pdf),
 but actual connector, crimp, wire and transient currents must all be checked.
 None of these candidate part numbers establishes distributor availability or
 that a PCB assembly service will fit through-hole connectors.
+
+## Combined schematic study
+
+`complete_study.kicad_sch` combines the controller, motor driver and 5 V
+converter studies on one sheet for electrical review. U21 is the motor
+driver, U41 the converter, J21/J22 the motor connectors and J41 the
+protected battery input. The driver bridges share the forward and reverse
+commands, so they are not independently controlled. The controller's J2 pin
+1 is connected to the driver's 3.3 V sleep input in this study. Confirm the
+actual ESP32-CAM module's pinout, 3.3 V output capability, startup and
+shutdown sequence. This is a schematic-only change. The existing v4 carrier
+PCB leaves that pin unconnected and does not implement the combined circuit.
+
+The shared VM net is assumed to come from an externally protected 2S pack.
+The converter's 5 V output is connected to the carrier's 5 V input. This
+omits reverse polarity protection, fusing, switches, finalized regulator
+parts and layout, fault monitoring, power switches for the lights, and the
+complete audio connection. Component placement, motor voltage and stall
+current, regulator stability and power sequencing are not validated. The
+schematic uses passive pin types in its custom symbols, so a clean ERC checks
+basic connectivity only. Do not order or power it as a complete design.
