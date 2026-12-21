@@ -183,8 +183,8 @@ void setMotorSpeed(int speed) {
   speed = constrain(speed, -255, 255);
   int deadzone = config.motor_deadzone;
   if (speed > deadzone) {
-    ledcWrite(PIN_M1_FWD, speed);
     ledcWrite(PIN_M1_REV, 0);
+    ledcWrite(PIN_M1_FWD, speed);
     digitalWrite(PIN_TAILLIGHT, LOW);
   } else if (speed < -deadzone) {
     ledcWrite(PIN_M1_FWD, 0);
@@ -240,18 +240,19 @@ void onWsEvent(AsyncWebSocket *server, AsyncWebSocketClient *client,
   if (type == WS_EVT_DATA) {
     AwsFrameInfo *info = (AwsFrameInfo *)arg;
     if (info->final && info->index == 0 && info->len == len && info->opcode == WS_TEXT) {
-      data[len] = 0; // null-terminate
       StaticJsonDocument<256> doc;
-      DeserializationError err = deserializeJson(doc, (char*)data, len);
+      DeserializationError err = deserializeJson(doc, static_cast<const uint8_t *>(data), len);
       if (err) {
         Serial.printf("WS JSON parse error: %s\n", err.c_str());
         return;
       }
-      lastPacketTime = millis();
       wifiReconnectAttempt = 0; // reset backoff on activity
 
       // 1. Driving Controls
-      if (!doc["T"].isNull()) setMotorSpeed(doc["T"].as<int>());
+      if (doc["T"].is<int>()) {
+        lastPacketTime = millis();
+        setMotorSpeed(doc["T"].as<int>());
+      }
       if (!doc["S"].isNull()) setSteeringAngle(doc["S"].as<int>());
 
       // 2. Headlights

@@ -239,6 +239,7 @@ function connect() {
   };
   ws.onclose = () => {
     setConnected(false);
+    resetJoy();
     if (!reconnecting) return;
     reconnectCount++;
     reconnectAttempt.textContent = reconnectCount;
@@ -358,9 +359,19 @@ function resetJoy() {
   joyBase.style.top  = (cy - 22) + 'px';
   lastT = 0; lastS = 0;
   joyVal.textContent = 'T: 0&nbsp;&nbsp;S: 0';
-  pushDrive();
+  sendPacket({ T: 0, S: 0 });
   activeTouchId = null;
 }
+
+// Repeat only while the joystick is actively held. Firmware stops on timeout.
+setInterval(() => {
+  if (activeTouchId !== null && !document.hidden) pushDrive();
+}, 100);
+window.addEventListener('blur', resetJoy);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) resetJoy();
+});
+window.addEventListener('touchcancel', resetJoy);
 
 joy.addEventListener('mousedown', (e) => { activeTouchId = 'mouse'; placeBase(getPos(e).x, getPos(e).y); });
 window.addEventListener('mousemove', (e) => { if (activeTouchId === 'mouse') placeBase(getPos(e).x, getPos(e).y); });
@@ -403,7 +414,7 @@ document.getElementById('btnPlay').addEventListener('click', () => sendPacket({ 
 document.getElementById('btnPause').addEventListener('click', () => sendPacket({ M: 'pause' }));
 document.getElementById('btnPrev').addEventListener('click', () => sendPacket({ M: 'prev' }));
 document.getElementById('btnNext').addEventListener('click', () => sendPacket({ M: 'next' }));
-document.getElementById('btnEngine').addEventListener('click', () => sendPacket({ M: 'engine' });
+document.getElementById('btnEngine').addEventListener('click', () => sendPacket({ M: 'engine' }));
 
 document.getElementById('vol').addEventListener('input', (e) => {
   volume = parseInt(e.target.value, 10);

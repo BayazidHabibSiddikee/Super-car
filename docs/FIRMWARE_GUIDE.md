@@ -26,7 +26,7 @@ Flash `firmware/FPV_Car_DFPlayer_AutoResume.ino` to the AI-Thinker ESP32-CAM.
 - **Port 81** — Dedicated MJPEG camera stream (`/stream`)
 - **LEDC Timer 0 / Channel 0** — claimed by OV2640 camera (20 MHz XCLK). Motors/servo/speaker use Timer 1 & 2 only.
 - **Wi-Fi SoftAP** — `RC_FPV_CAR` / `12345678`, modem sleep disabled, mDNS `supercar.local`
-- **Failsafe** — configurable packet timeout (default 250 ms) stops wheels (music keeps playing)
+- **Failsafe** — a throttle-packet timeout (default 250 ms) requests a motor stop. Other messages do not refresh it. The web controller repeats throttle while held and sends zero on release or loss of focus. This behavior requires hardware testing.
 - **Auto-resume** — music restarts after configurable delay after horn release
 - **Watchdog** — ESP32 Task Watchdog, 10 s timeout, auto-resets on hang
 - **OTA** — ArduinoOTA over Wi-Fi for wireless firmware updates
