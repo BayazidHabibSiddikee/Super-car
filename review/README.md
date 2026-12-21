@@ -99,3 +99,19 @@ These are nominal dimensions without backlash or compliance. Firmware
 endpoints still require physical calibration. The FreeCAD audit checks
 neutral and six turned poses and reports positive overlap volume in mm³.
 It does not certify continuous motion or pin retention.
+
+## Roof camera fit update
+
+The camera housing now sits above the roof and the body shell has a cutout
+for the ribbon. The CAD includes only a straight section of ribbon through
+that cutout. Its bend, connector and attachment to the ESP32-CAM are not yet
+modelled. Camera and ribbon measurements are assumptions. The housing is a
+separate part and its mounting method remains to be designed.
+
+The latest FreeCAD boolean checks are in `fit_single.json` and `fit_dual.json`.
+Neither reports a camera intersection. Each reports eight other overlaps,
+including the ESP32-CAM placeholder against the body, and wheel intersections
+with the headlight buckets at steering angles of 12 and 18 degrees. These
+results do not establish physical fit, clearance, camera view or function.
+The single-motor model removes one motor placeholder and still needs a complete
+single-motor axle and drive design.

@@ -107,8 +107,6 @@ def make_body(ins):
     hood = [(140, 38), (148, 36), (172, 32), (190, 27), (212, 19.5)]
     hp = [(y, z - ins) for y, z in hood] + [(212, 60), (140, 60)]
     body = body.cut(prism_yz(hp, -(20 + ins), (20 + ins)))
-    # Narrow roof pass-through for the camera flex cable, behind the camera pod.
-    body = body.cut(box(-2.0,2.0,88.0,96.0,46.0,56.0))
     return body
 
 def expand(q, m):
@@ -135,6 +133,8 @@ def build_body():
     outer = make_body(0.0)
     cav = make_body(WALL)
     shell = outer.cut(cav)
+    # Cut the complete shell so the ribbon can pass through both surfaces.
+    shell = shell.cut(box(-2.5, 2.5, 91, 96, 44, 56))
 
     # wheel arches: round holes in the side walls sized for the 34 mm wheels
     for sg in (-1, 1):
@@ -242,9 +242,6 @@ def build_chassis():
     # servo cradle
     cr = box(-12.9, 12.9, 137.6, 152.9, PLATE_Z1, 18.0).cut(box(-11.4, 11.4, 139.0, 151.5, PLATE_Z1, 30))
     ch = ch.fuse(cr)
-    # nose camera cradle (open on top and front)
-    cc = box(-6.5, 6.5, 197, 205, PLATE_Z0, 16.0).cut(box(-4.4, 4.4, 196, 205.5, 4.7, 17))
-    ch = ch.fuse(cc)
     # body-screw holes
     for sg in (-1, 1):
         for yc in (84.0, 128.0):
@@ -336,10 +333,11 @@ def build_electronics_ref():
     # Forward-facing camera board sits inside a protective pod on top of the roof.
     cam = box(-4.25,4.25,91,99,52.0,60.0).fuse(cyl(3.2,2.0,0,99,56.0,(0,1,0)))
     add(g_elec, "OV2640_Camera_Ref", cam, (0.1, 0.1, 0.1))
-    pod = box(-7,7,89,104,50,64).cut(box(-5,5,90,101,51,62))
+    pod = box(-7,7,89,104,52,64).cut(box(-5,5,90,101,51.9,62))
     pod = pod.cut(cyl(3.5,5,0,100,56,(0,1,0)))
     add(g_elec,"Camera_Roof_Pod",pod,(0.14,0.16,0.19))
-    ribbon = box(-2.0,2.0,92,111,49.0,49.35)
+    # Simplified straight section through the roof, remaining cable bend is unmodelled.
+    ribbon = box(-1.8,1.8,92,95,46.5,52)
     add(g_elec,"Camera_FFC_Ribbon_Ref",ribbon,(0.85,0.72,0.35))
 
 def build_audio():
@@ -421,7 +419,7 @@ def audit():
         except Exception as e:
             results["failed"].append([a,b,str(e)])
     sweep(results)
-    with open(os.path.join(root,"review","fit.json"),"w") as f:
+    with open(os.path.join(root,"review","fit_"+suffix+".json"),"w") as f:
         json.dump(results,f,indent=2)
 
 import os

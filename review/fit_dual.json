@@ -1,0 +1,123 @@
+{
+  "invalid": [],
+  "intersections": [
+    [
+      "Rocker_Side_R",
+      "Body_Shell",
+      498.99156
+    ],
+    [
+      "Rocker_Side_L",
+      "Body_Shell",
+      498.99156
+    ],
+    [
+      "Rear_Racing_Wing",
+      "Body_Shell",
+      92.90559
+    ],
+    [
+      "Headlight_Bucket_R",
+      "Body_Shell",
+      40.19702
+    ],
+    [
+      "Headlight_Bucket_L",
+      "Body_Shell",
+      40.19702
+    ],
+    [
+      "Body_Shell",
+      "Exhaust_Tips",
+      96.50973
+    ],
+    [
+      "Body_Shell",
+      "Chassis",
+      65.856
+    ],
+    [
+      "Body_Shell",
+      "ESP32CAM_Board_Ref",
+      35.10133
+    ]
+  ],
+  "failed": [],
+  "solids": {
+    "Windshield_Glass": 1,
+    "Side_Glass_R": 1,
+    "Rocker_Side_R": 1,
+    "Side_Glass_L": 1,
+    "Rocker_Side_L": 1,
+    "Rear_Racing_Wing": 1,
+    "Headlight_Lens_R": 1,
+    "Headlight_Bucket_R": 1,
+    "Headlight_Lens_L": 1,
+    "Headlight_Bucket_L": 1,
+    "Body_Shell": 1,
+    "Exhaust_Tips": 4,
+    "Chassis": 1,
+    "Knuckle_R": 1,
+    "Knuckle_L": 1,
+    "Tie_Rod": 1,
+    "Tyre_Rear_L": 1,
+    "Hub_Rear_L": 1,
+    "Tyre_Rear_R": 1,
+    "Hub_Rear_R": 1,
+    "Tyre_Front_L": 1,
+    "Hub_Front_L": 1,
+    "Tyre_Front_R": 1,
+    "Hub_Front_R": 1,
+    "N20_Motor_L": 1,
+    "N20_Motor_R": 1,
+    "Servo_SG92R_Ref": 1,
+    "Servo_Horn_Ref": 1,
+    "Battery_2S18650_Ref": 1,
+    "Socket_J1": 1,
+    "Socket_J2": 1,
+    "Electronics_Deck": 1,
+    "Carrier_PCB_46x32": 1,
+    "ESP32CAM_Board_Ref": 1,
+    "MH_M18_Ref": 1,
+    "JQ6500_Ref": 1,
+    "OV2640_Camera_Ref": 1,
+    "Camera_Roof_Pod": 1,
+    "Camera_FFC_Ribbon_Ref": 1,
+    "Speaker_Box_36mm": 1,
+    "Speaker_36mm_Ref": 1,
+    "Tail_Lens_R": 1,
+    "Tail_Lens_L": 1
+  },
+  "steering": {
+    "-18": [
+      [
+        "Tyre_Front_L",
+        "Headlight_Bucket_L",
+        2.55083
+      ]
+    ],
+    "-12": [
+      [
+        "Tyre_Front_L",
+        "Headlight_Bucket_L",
+        0.05532
+      ]
+    ],
+    "-6": [],
+    "6": [],
+    "12": [
+      [
+        "Tyre_Front_R",
+        "Headlight_Bucket_R",
+        0.12242
+      ]
+    ],
+    "18": [
+      [
+        "Tyre_Front_R",
+        "Headlight_Bucket_R",
+        3.86365
+      ]
+    ]
+  }
+}
