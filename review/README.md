@@ -123,3 +123,11 @@ The verification script returns a nonzero exit status when KiCad reports
 violations, a CAD calculation fails, or a model contains overlapping solids.
 It checks both variants and reports all results before exiting. A clean run
 would still require physical fit, electrical and operational testing.
+
+The camera visibility audit casts 35 rays from the modeled lens face in a
+150 mm forward projection. It samples horizontal angles from -30 to +30 degrees
+and vertical angles from -20 to +20 degrees. Both variants have seven blocked
+rays, all at -20 degrees, where the body and wheels enter the view. The center
+and other sampled rays are clear. This is a geometric sample based on an assumed
+lens position and orientation. The real lens field of view, image, mounting
+angle and moving parts need physical testing.

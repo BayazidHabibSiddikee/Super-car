@@ -424,6 +424,31 @@ def audit():
         except Exception as e:
             results["failed"].append([a,b,str(e)])
     sweep(results)
+    # Sample rays from the nominal lens face. This checks a selected field of
+    # view and cannot establish the real camera's optics or aiming accuracy.
+    rays = []
+    origin = V(0, 101.01, 56)
+    for h in (-30, -20, -10, 0, 10, 20, 30):
+        for v in (-20, -10, 0, 10, 20):
+            direction = V(math.tan(math.radians(h)), 1, math.tan(math.radians(v)))
+            ray = Part.makeLine(origin, origin + direction * 150)
+            blockers = []
+            for name, shape in PARTS.items():
+                if name == "OV2640_Camera_Ref":
+                    continue
+                if not ray.BoundBox.intersect(shape.BoundBox):
+                    continue
+                try:
+                    hit = ray.common(shape)
+                    if sum(edge.Length for edge in hit.Edges) > 0.001:
+                        blockers.append(name)
+                except Exception as err:
+                    results["failed"].append(["camera_ray", h, v, name, str(err)])
+            if blockers:
+                rays.append([h, v, blockers])
+    results["camera_rays"] = {"horizontal_degrees": [-30, -20, -10, 0, 10, 20, 30],
+                              "vertical_degrees": [-20, -10, 0, 10, 20],
+                              "blocked": rays}
     with open(os.path.join(root,"review","fit_"+suffix+".json"),"w") as f:
         json.dump(results,f,indent=2)
 
