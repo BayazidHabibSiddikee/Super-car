@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/home/bayazid/Documents/supercar/review/complete_study.kicad_sch</source>
-    <date>2026-12-21T22:18:00</date>
+    <date>2026-12-22T01:39:31</date>
     <tool>Eeschema 10.0.9</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -495,72 +495,6 @@
         </unit>
       </units>
     </comp>
-    <comp ref="J23">
-      <value>Motor supply</value>
-      <footprint>Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</footprint>
-      <fields>
-        <field name="Footprint">Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Powertrain" part="TwoPin" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="complete_study.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>fad7e1ef-76f2-500f-ba04-bec676eb97a4</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="J24">
-      <value>Control</value>
-      <footprint>Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</footprint>
-      <fields>
-        <field name="Footprint">Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Powertrain" part="TwoPin" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="complete_study.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>15f3989c-5d7d-59f2-8021-39368a37a7df</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="J25">
-      <value>Logic and fault</value>
-      <footprint>Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</footprint>
-      <fields>
-        <field name="Footprint">Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Powertrain" part="TwoPin" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="complete_study.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>d9f8b14e-3018-5682-a69f-9a63bbb3c9e0</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
     <comp ref="J41">
       <value>Protected battery</value>
       <footprint>Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</footprint>
@@ -574,50 +508,6 @@
       <property name="Sheetfile" value="complete_study.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
       <tstamps>0e5e8aff-ea1c-59e6-aba8-2b3db1d5dc44</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="J42">
-      <value>5V output</value>
-      <footprint>Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</footprint>
-      <fields>
-        <field name="Footprint">Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="PowerSupply" part="TwoPin" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="complete_study.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>b11703a5-18f5-58ed-893c-67c1f6218e77</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="J43">
-      <value>Power good 5V logic</value>
-      <footprint>Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</footprint>
-      <fields>
-        <field name="Footprint">Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="PowerSupply" part="TwoPin" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="complete_study.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>b719cca6-5325-5b39-ae3c-33b8cb12b12c</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -957,6 +847,28 @@
         </unit>
       </units>
     </comp>
+    <comp ref="R23">
+      <value>10k nFAULT pull-up</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Powertrain" part="TwoPin" description=""/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="complete_study.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>36f9ef0e-8b73-52c3-9a5f-4bbd64881be3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
     <comp ref="R41">
       <value>73.2k 1pct provisional</value>
       <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
@@ -1036,28 +948,6 @@
       <property name="Sheetfile" value="complete_study.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
       <tstamps>f55b8073-3696-519c-a83c-7f630dda2570</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="R45">
-      <value>100k PG pullup provisional</value>
-      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
-      <fields>
-        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="PowerSupply" part="TwoPin" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="complete_study.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>31045150-0f2b-5605-a858-3971649368c7</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1335,10 +1225,8 @@
       <node ref="C44" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="J1" pin="1" pintype="passive"/>
       <node ref="J3" pin="1" pintype="passive"/>
-      <node ref="J42" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="L41" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R41" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="R45" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
     <net code="2" name="BOOT" class="Default">
       <node ref="C43" pin="1" pinfunction="1_1" pintype="passive"/>
@@ -1357,7 +1245,7 @@
       <node ref="U41" pin="6" pinfunction="EN_6" pintype="passive"/>
     </net>
     <net code="5" name="FAULT" class="Default">
-      <node ref="J25" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R23" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="U21" pin="8" pinfunction="nFAULT_8" pintype="passive"/>
     </net>
     <net code="6" name="FB" class="Default">
@@ -1366,7 +1254,6 @@
       <node ref="U41" pin="8" pinfunction="FB_8" pintype="passive"/>
     </net>
     <net code="7" name="FWD" class="Default">
-      <node ref="J24" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="J3" pin="6" pintype="passive"/>
       <node ref="R10" pin="1" pintype="passive"/>
       <node ref="R4" pin="2" pintype="passive"/>
@@ -1386,13 +1273,10 @@
       <node ref="J1" pin="2" pintype="passive"/>
       <node ref="J2" pin="4" pintype="passive"/>
       <node ref="J2" pin="8" pintype="passive"/>
-      <node ref="J23" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="J3" pin="2" pintype="passive"/>
       <node ref="J4" pin="4" pintype="passive"/>
       <node ref="J4" pin="8" pintype="passive"/>
       <node ref="J41" pin="2" pinfunction="2_2" pintype="passive"/>
-      <node ref="J42" pin="2" pinfunction="2_2" pintype="passive"/>
-      <node ref="J43" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R10" pin="2" pintype="passive"/>
       <node ref="R11" pin="2" pintype="passive"/>
       <node ref="R12" pin="2" pintype="passive"/>
@@ -1405,6 +1289,7 @@
       <node ref="R9" pin="2" pintype="passive"/>
       <node ref="U21" pin="13" pinfunction="GND_13" pintype="passive"/>
       <node ref="U21" pin="17" pinfunction="EP_17" pintype="passive"/>
+      <node ref="U41" pin="1" pinfunction="PG_SS_1" pintype="passive"/>
       <node ref="U41" pin="4" pinfunction="GND_4" pintype="passive"/>
       <node ref="U41" pin="7" pinfunction="MODE_7" pintype="passive"/>
     </net>
@@ -1439,7 +1324,7 @@
     </net>
     <net code="16" name="LOGIC_3V3" class="Default">
       <node ref="J2" pin="1" pintype="passive"/>
-      <node ref="J25" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R23" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U21" pin="1" pinfunction="nSLEEP_1" pintype="passive"/>
     </net>
     <net code="17" name="MOTOR_A1" class="Default">
@@ -1458,74 +1343,67 @@
       <node ref="J22" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="U21" pin="5" pinfunction="BOUT2_5" pintype="passive"/>
     </net>
-    <net code="21" name="PG_5V" class="Default">
-      <node ref="J43" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="R45" pin="2" pinfunction="2_2" pintype="passive"/>
-      <node ref="U41" pin="1" pinfunction="PG_SS_1" pintype="passive"/>
-    </net>
-    <net code="22" name="REV" class="Default">
-      <node ref="J24" pin="2" pinfunction="2_2" pintype="passive"/>
+    <net code="21" name="REV" class="Default">
       <node ref="J3" pin="5" pintype="passive"/>
       <node ref="R3" pin="2" pintype="passive"/>
       <node ref="R9" pin="1" pintype="passive"/>
       <node ref="U21" pin="10" pinfunction="BIN2_10" pintype="passive"/>
       <node ref="U21" pin="15" pinfunction="AIN2_15" pintype="passive"/>
     </net>
-    <net code="23" name="RX0" class="Default">
+    <net code="22" name="RX0" class="Default">
       <node ref="J2" pin="6" pintype="passive"/>
       <node ref="J4" pin="6" pintype="passive"/>
     </net>
-    <net code="24" name="SENSE_A" class="Default">
+    <net code="23" name="SENSE_A" class="Default">
       <node ref="R21" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U21" pin="3" pinfunction="AISEN_3" pintype="passive"/>
     </net>
-    <net code="25" name="SENSE_B" class="Default">
+    <net code="24" name="SENSE_B" class="Default">
       <node ref="R22" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U21" pin="6" pinfunction="BISEN_6" pintype="passive"/>
     </net>
-    <net code="26" name="SERVO" class="Default">
+    <net code="25" name="SERVO" class="Default">
       <node ref="J3" pin="4" pintype="passive"/>
       <node ref="R2" pin="2" pintype="passive"/>
       <node ref="R8" pin="1" pintype="passive"/>
     </net>
-    <net code="27" name="SW" class="Default">
+    <net code="26" name="SW" class="Default">
       <node ref="C43" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="L41" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U41" pin="3" pinfunction="SW_3" pintype="passive"/>
     </net>
-    <net code="28" name="TAIL" class="Default">
+    <net code="27" name="TAIL" class="Default">
       <node ref="J3" pin="7" pintype="passive"/>
       <node ref="R11" pin="1" pintype="passive"/>
       <node ref="R5" pin="2" pintype="passive"/>
     </net>
-    <net code="29" name="TX0" class="Default">
+    <net code="28" name="TX0" class="Default">
       <node ref="J2" pin="7" pintype="passive"/>
       <node ref="J4" pin="7" pintype="passive"/>
     </net>
-    <net code="30" name="VCP" class="Default">
+    <net code="29" name="VCP" class="Default">
       <node ref="C23" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U21" pin="11" pinfunction="VCP_11" pintype="passive"/>
     </net>
-    <net code="31" name="VINT" class="Default">
+    <net code="30" name="VINT" class="Default">
       <node ref="C22" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U21" pin="14" pinfunction="VINT_14" pintype="passive"/>
     </net>
-    <net code="32" name="VM" class="Default">
+    <net code="31" name="VM" class="Default">
       <node ref="C21" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="C23" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="C24" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="C41" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="C45" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="J23" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="J41" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="R43" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U21" pin="12" pinfunction="VM_12" pintype="passive"/>
       <node ref="U41" pin="2" pinfunction="VIN_2" pintype="passive"/>
     </net>
-    <net code="33" name="unconnected-(J2-Pad2)" class="Default">
+    <net code="32" name="unconnected-(J2-Pad2)" class="Default">
       <node ref="J2" pin="2" pintype="passive+no_connect"/>
     </net>
-    <net code="34" name="unconnected-(J2-Pad5)" class="Default">
+    <net code="33" name="unconnected-(J2-Pad5)" class="Default">
       <node ref="J2" pin="5" pintype="passive+no_connect"/>
     </net>
   </nets>

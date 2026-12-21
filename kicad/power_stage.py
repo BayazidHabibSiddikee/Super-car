@@ -13,7 +13,7 @@ objects = namespace['objects']
 symbol, part = namespace['symbol'], namespace['part']
 label, text_note = namespace['label'], namespace['text_note']
 out = namespace['out']
-left = [(1,'PG_SS','PG_5V'), (2,'VIN','VIN_PROTECTED'), (3,'SW','SW'), (4,'GND','GND')]
+left = [(1,'PG_SS','GND'), (2,'VIN','VIN_PROTECTED'), (3,'SW','SW'), (4,'GND','GND')]
 right = [(8,'FB','FB'), (7,'MODE','GND'), (6,'EN','EN'), (5,'BOOT','BOOT')]
 pins = [(n,name,-15.24,i*5.08,0) for i,(n,name,_) in enumerate(left)]
 pins += [(n,name,15.24,i*5.08,180) for i,(n,name,_) in enumerate(right)]
@@ -36,10 +36,8 @@ components = [
  ('R2','10k 1pct provisional','FB','GND'),
  ('R3','100k EN upper provisional','VIN_PROTECTED','EN'),
  ('R4','100k EN lower provisional','EN','GND'),
- ('R5','100k PG pullup provisional','VOUT_5V','PG_5V'),
  ('J1','Protected battery','VIN_PROTECTED','GND'),
- ('J2','5V output','VOUT_5V','GND'),
- ('J3','Power good 5V logic','PG_5V','GND')]
+ ('J2','5V output','VOUT_5V','GND')]
 for i,(ref,value,a,b) in enumerate(components):
     x = round(139.7+(i//5)*60.96,2)
     y = round(45.72+(i%5)*15.24,2)
@@ -60,7 +58,7 @@ for i,(ref,value,a,b) in enumerate(components):
     label(b,round(x+5.08,2),y,0)
 text_note('REVIEW ONLY - 5V buck study, components and layout incomplete',15,15)
 text_note('VIN requires external 2S protection; EN divider is not a battery cutoff',15,23)
-text_note('PG is pulled to 5V: level shift before any 3.3V GPIO',15,130)
+text_note('Unused PG/SS is tied low; MODE=GND selects PG function',15,130)
 text_note('Inductor, capacitor derating, thermal and protection design required',15,138)
 text_note('Do not fabricate or power this study',15,146)
 (out/'power_stage.kicad_sch').write_text(

@@ -48,3 +48,8 @@ build/
 __pycache__/
 *.pyc
 *.pyo
+
+# Generated CAD backups and router intermediates
+*.FCBak
+*.dsn
+*.ses

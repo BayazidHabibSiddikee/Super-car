@@ -1,5 +1,6 @@
 """Combine the three circuit studies onto one sheet for integration review."""
 import re
+import json
 from pathlib import Path
 from uuid import uuid5, NAMESPACE_URL
 
@@ -71,6 +72,11 @@ def renamed(node, offset, sheet):
     return node
 
 
+def reference(node):
+    match = re.search(r'\(property "Reference" "([A-Z]+\d+)"', node)
+    return match.group(1) if match else None
+
+
 sources = [source(out/'carrier_v4.kicad_sch'), source(out/'motor_stage.kicad_sch'), source(out/'power_stage.kicad_sch')]
 sheet = next(n for n in sources[0] if field(n)=='uuid').split()[1].rstrip(')')
 libraries, objects = [], []
@@ -80,6 +86,13 @@ for index, nodes in enumerate(sources):
     for node in nodes:
         kind = field(node)
         if kind not in ('symbol','global_label','no_connect','text','wire','junction'):
+            continue
+        # The integration board connects these signals directly between the
+        # carrier and power stages. Keep the useful motor/battery connectors;
+        # remove redundant board-to-board and duplicate supply connectors.
+        if kind == 'symbol' and index == 1 and reference(node) in {'J3','J4','J5'}:
+            continue
+        if kind == 'symbol' and index == 2 and reference(node) in {'J2','J3'}:
             continue
         if index == 0 and kind == 'no_connect' and '(at 99.06 30.48)' in node:
             pinid = str(uuid5(NAMESPACE_URL, 'supercar-complete-3v3'))
@@ -93,5 +106,36 @@ for index, nodes in enumerate(sources):
     f'(kicad_sch (version 20231120) (generator "eeschema") (uuid {sheet}) (paper "A0")\n'
     f'(lib_symbols {" ".join(libraries)})\n{" ".join(objects)}\n'
     '(sheet_instances (path "/" (page "1"))))\n')
-(out/'complete_study.kicad_pro').write_text('{}\n')
+pro_path = out/'complete_study.kicad_pro'
+try:
+    project = json.loads(pro_path.read_text())
+except (OSError, json.JSONDecodeError):
+    project = {}
+net_settings = project.setdefault('net_settings', {})
+base = {
+    'bus_width': 12, 'clearance': 0.2, 'diff_pair_gap': 0.25,
+    'diff_pair_via_gap': 0.25, 'diff_pair_width': 0.2, 'line_style': 0,
+    'microvia_diameter': 0.3, 'microvia_drill': 0.1,
+    'pcb_color': 'rgba(0, 0, 0, 0.000)',
+    'schematic_color': 'rgba(0, 0, 0, 0.000)', 'tuning_profile': '',
+    'via_diameter': 0.6, 'via_drill': 0.3, 'wire_width': 6,
+}
+classes = []
+for name,width in (('Default',0.2),('SupplyPower',0.5),
+                   ('MotorOutput',0.4),('SenseCurrent',0.4)):
+    classes.append({**base,'name':name,'track_width':width,
+                    'priority':2147483647 if name=='Default' else len(classes)})
+net_settings['classes'] = classes
+net_settings['meta'] = {'version':5}
+net_settings.setdefault('net_colors', {})
+net_settings['netclass_assignments'] = {}
+net_settings['netclass_patterns'] = [
+    {'netclass':'SupplyPower','pattern':name} for name in ('VM','+5V')
+] + [
+    {'netclass':'MotorOutput','pattern':name}
+    for name in ('MOTOR_A1','MOTOR_A2','MOTOR_B1','MOTOR_B2')
+] + [
+    {'netclass':'SenseCurrent','pattern':name} for name in ('SENSE_A','SENSE_B')
+]
+pro_path.write_text(json.dumps(project,indent=2)+'\n')
 print('Generated combined controller, motor and regulator study')

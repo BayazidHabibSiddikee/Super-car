@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/home/bayazid/Documents/supercar/review/power_stage.kicad_sch</source>
-    <date>2026-12-21T22:20:40</date>
+    <date>2026-12-22T01:39:31</date>
     <tool>Eeschema 10.0.9</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -178,28 +178,6 @@
         </unit>
       </units>
     </comp>
-    <comp ref="J3">
-      <value>Power good 5V logic</value>
-      <footprint>Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</footprint>
-      <fields>
-        <field name="Footprint">Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="PowerSupply" part="TwoPin" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="power_stage.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>b719cca6-5325-5b39-ae3c-33b8cb12b12c</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
     <comp ref="L1">
       <value>4.7uH WE 74437349047</value>
       <footprint>Supercar:L_WE_LHMI_7050</footprint>
@@ -310,28 +288,6 @@
         </unit>
       </units>
     </comp>
-    <comp ref="R5">
-      <value>100k PG pullup provisional</value>
-      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
-      <fields>
-        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="PowerSupply" part="TwoPin" description=""/>
-      <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="power_stage.kicad_sch"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>31045150-0f2b-5605-a858-3971649368c7</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
     <comp ref="U1">
       <value>TPS563211DRLR</value>
       <footprint>Package_TO_SOT_SMD:SOT-583-8</footprint>
@@ -422,36 +378,30 @@
       <node ref="C5" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="J1" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="J2" pin="2" pinfunction="2_2" pintype="passive"/>
-      <node ref="J3" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R2" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R4" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U1" pin="1" pinfunction="PG_SS_1" pintype="passive"/>
       <node ref="U1" pin="4" pinfunction="GND_4" pintype="passive"/>
       <node ref="U1" pin="7" pinfunction="MODE_7" pintype="passive"/>
     </net>
-    <net code="5" name="PG_5V" class="Default">
-      <node ref="J3" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="R5" pin="2" pinfunction="2_2" pintype="passive"/>
-      <node ref="U1" pin="1" pinfunction="PG_SS_1" pintype="passive"/>
-    </net>
-    <net code="6" name="SW" class="Default">
+    <net code="5" name="SW" class="Default">
       <node ref="C3" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="L1" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="3" pinfunction="SW_3" pintype="passive"/>
     </net>
-    <net code="7" name="VIN_PROTECTED" class="Default">
+    <net code="6" name="VIN_PROTECTED" class="Default">
       <node ref="C1" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="C5" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="J1" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="R3" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="2" pinfunction="VIN_2" pintype="passive"/>
     </net>
-    <net code="8" name="VOUT_5V" class="Default">
+    <net code="7" name="VOUT_5V" class="Default">
       <node ref="C2" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="C4" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="J2" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="L1" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R1" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="R5" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
   </nets>
 </export>

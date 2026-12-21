@@ -343,22 +343,28 @@ def build_electronics_ref():
         for sy in (66, 133):
             deck = deck.cut(cyl(1.2, 4, sx, sy, DECK_Z0-1))
     pcb_z = DECK_Z1 + 1.5
-    # KiCad STEP export uses X=0..32, Y=-46..0 and Z=0..thickness.
+    # KiCad STEP export uses X=0..52, Y=-75..0 and Z=0..thickness.
     # Place that exact drilled board in the vehicle coordinate system.
-    board = Part.read(os.path.join(root, "review", "carrier_v4_board.step"))
-    if not board.isValid() or len(board.Solids) != 1:
-        raise ValueError("Invalid carrier STEP export")
+    board = Part.read(os.path.join(root, "review", "complete_study_assembly.step"))
+    if not board.isValid() or len(board.Solids) < 1:
+        raise ValueError("Invalid integrated board assembly STEP export")
     bounds = board.BoundBox
-    if abs(bounds.XLength-32) > 0.01 or abs(bounds.YLength-46) > 0.01:
-        raise ValueError("Unexpected carrier STEP dimensions")
-    # The board-only STEP omits copper and solder mask. The corresponding
-    # layered export extends 0.05 mm below and above this substrate.
-    board.translate(V(-16, 114, pcb_z + 0.05))
-    board_top = pcb_z + 0.05 + bounds.ZLength + 0.05
+    if abs(bounds.XLength-52) > 0.01 or abs(bounds.YLength-75) > 0.01:
+        raise ValueError("Unexpected integrated board STEP dimensions")
+    # KiCad component models include the THT pin tails below the board.
+    board.translate(V(-26, 137, pcb_z + 0.05))
+    board_top = pcb_z + 1.61
     for sx in (-13.5, 13.5):
         for sy in (70.5, 111.5):
             deck = deck.fuse(cyl(2.3, 1.5, sx, sy, DECK_Z1))
             deck = deck.cut(cyl(0.85, 5, sx, sy, pcb_z-4))
+    # Three JST-XH connectors have leads below the PCB. Provide print-clearance
+    # holes in the deck at their six measured KiCad through-hole pad centers.
+    connector_pins = [(-21.0,77.0),(-18.5,77.0),
+                      (20.0,77.0),(22.5,77.0),
+                      (0.0,130.5),(2.5,130.5)]
+    for x,y in connector_pins:
+        deck = deck.cut(cyl(0.85, DECK_Z1-DECK_Z0+0.2, x, y, DECK_Z0-0.1))
     # Load the exact drilling coordinates emitted by the PCB generator.
     sockets = {"J1": [], "J2": []}
     with open(os.path.join(root,"review","carrier_v4.csv")) as f:
@@ -374,7 +380,7 @@ def build_electronics_ref():
         add(g_elec, "Socket_"+ref, box(x-1.27,x+1.27,min(ys)-1.27,max(ys)+1.27,
             board_top,pcb_z+10.1))
     add(g_elec, "Electronics_Deck", deck, (0.1, 0.45, 0.25))
-    add(g_elec, "Carrier_PCB_46x32", board, (0.05, 0.35, 0.15), 20)
+    add(g_elec, "Integrated_PCB_52x75", board, (0.05, 0.35, 0.15), 20)
     add(g_elec, "ESP32CAM_Board_Ref", box(-13.5, 13.5, 70.75, 111.25, pcb_z+10.1, pcb_z+15.1), (0.1, 0.1, 0.1), 0)
     add(g_elec, "MH_M18_Ref", box(1, 23, 114.5, 128.5, DECK_Z1, 31), (0.5, 0.2, 0.2), 30)
     add(g_elec, "JQ6500_Ref", box(-24, 0, 114.5, 128.5, DECK_Z1, 31), (0.5, 0.2, 0.2), 30)

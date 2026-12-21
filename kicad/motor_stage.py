@@ -69,6 +69,7 @@ components=[('C1','10uF 25V VM bypass','VM','GND'),
             ('C3','10nF VCP bypass','VCP','VM'),
             ('R1','0.2R sense A','SENSE_A','GND'),
             ('R2','0.2R sense B','SENSE_B','GND'),
+            ('R3','10k nFAULT pull-up','LOGIC_3V3','FAULT'),
             ('J1','Motor A','MOTOR_A1','MOTOR_A2'),
             ('J2','Motor B optional','MOTOR_B1','MOTOR_B2'),
             ('J3','Motor supply','VM','GND'),
@@ -81,6 +82,8 @@ for i,(ref,value,a,b) in enumerate(components):
         footprint = 'Capacitor_SMD:C_0805_2012Metric'
     elif ref == 'C3':
         footprint = 'Capacitor_SMD:C_0603_1608Metric'
+    elif ref == 'R3':
+        footprint = 'Resistor_SMD:R_0603_1608Metric'
     elif ref.startswith('R'):
         footprint = 'Resistor_SMD:R_2512_6332Metric'
     else:

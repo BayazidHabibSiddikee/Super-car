@@ -1,6 +1,17 @@
 {
   "invalid": [],
-  "intersections": [],
+  "intersections": [
+    [
+      "Integrated_PCB_52x75",
+      "MH_M18_Ref",
+      471.79609
+    ],
+    [
+      "Integrated_PCB_52x75",
+      "JQ6500_Ref",
+      517.83539
+    ]
+  ],
   "failed": [],
   "solids": {
     "Windshield_Glass": 1,
@@ -34,7 +45,7 @@
     "Socket_J1": 1,
     "Socket_J2": 1,
     "Electronics_Deck": 1,
-    "Carrier_PCB_46x32": 1,
+    "Integrated_PCB_52x75": 22,
     "ESP32CAM_Board_Ref": 1,
     "MH_M18_Ref": 1,
     "JQ6500_Ref": 1,

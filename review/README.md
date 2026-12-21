@@ -128,57 +128,47 @@ violations, a CAD calculation fails, or a model contains overlapping solids.
 It checks both variants and reports all results before exiting. A clean run
 would still require physical fit, electrical and operational testing.
 
-## Combined electrical study status — 2026-12-21
+## Combined electrical study status — 2026-12-22
 
 `complete_study.kicad_sch` joins the controller, DRV8833 motor bridge, and
-TPS563211 regulator studies. `complete_study.kicad_pcb` is still an integration
-staging file, not a manufacturer-ready layout. The 27 added motor and regulator
-parts are outside the 32 × 46 mm carrier outline. KiCad 10 reports 61
-unconnected items and zero schematic parity errors. The zero ordinary DRC
-violations do not establish board fit or routing because the staged parts are
-outside the board and there is no completed routing for them.
+TPS563211 regulator studies. The board now fits the 52 × 75 mm electronics
+deck and has 44 footprints. The combined netlist maps to the PCB and KiCad
+reports zero unconnected pads and zero schematic parity issues after routing.
 
-Run `flatpak run --filesystem="$PWD" --command=python3 org.kicad.KiCad
-review/check_complete_layout.py` from the project root. The checker confirms
-that each electrical PCB pad has the net assigned by the combined schematic
-and reports pads outside the outline. It does not test routability, copper
-clearance, component body or courtyard collisions, connector access, soldering
-clearance, or a manufactured board. Its expected nonzero result means the
-current staging PCB fails the board-outline gate.
+This is still a review draft, not a board order package. The latest KiCad DRC
+report records 16 violations, including a short and track-width flags. Fix all
+DRC errors, inspect the physical placement and current paths, then rerun the
+checks before ordering. Autorouting and CAD fit checks do not establish
+manufacturer readiness or physical operation.
 
-The FreeCAD variants still use `carrier_v4_board.step`, exported from the
-controller-only 32 × 46 mm PCB. They do not contain this combined circuit's
-component placement or a physically integrated motor/power board. The larger
-electronics deck measures 52 × 75 mm, but that volume alone does not prove the
-combined board can be laid out: connectors, mounting holes, components on both
-sides, routing, clearances, and battery/module access all remain to be placed
-and checked together. No full-car physical verification has been performed.
+Run `review/check.sh` from the project root to check the present PCB and rebuild
+both FreeCAD variants. The script no longer regenerates the PCB placement
+during verification. `kicad/complete_layout.py` is a placement generator and
+will reset routing when intentionally run.
+
+Both FreeCAD variants import `complete_study_assembly.step`, which includes
+KiCad component models available in the project libraries. The board fit check
+confirms 52 × 75 mm dimensions, 29 connector pin clearances, and four mounting
+holes in both variants. Missing component models and the final camera, cable,
+fastener, and print tolerances still need confirmation against the actual
+parts.
 
 The camera visibility audit casts 35 rays from the modeled lens face in a
 150 mm forward projection. It samples horizontal angles from -30 to +30 degrees
 and vertical angles from -20 to +20 degrees. Both variants have seven blocked
-rays, all at -20 degrees, where the body and wheels enter the view. The center
-and other sampled rays are clear. This is a geometric sample based on an assumed
-lens position and orientation. The real lens field of view, image, mounting
-angle and moving parts need physical testing.
+rays, all at -20 degrees, where the body and wheels enter the view. This is a
+geometric sample based on an assumed lens position and orientation. The real
+lens field of view, image, mounting angle and moving parts need physical testing.
 
 ## PCB transfer into FreeCAD
 
-`carrier_v4_board.step` is exported from the current KiCad carrier with
-`kicad-cli pcb export step --board-only`. Both FreeCAD variants import that
-solid and place it at x=-16..16, y=68..114 mm. `check_board_fit.py` checks
-that the imported solid contains the 29 connector holes listed in the CSV
-and the four mounting holes at their expected coordinates. The export does
-not contain mounted component models. The ESP32-CAM and sockets remain
-simplified placeholders.
-
-The board-only STEP substrate measures 1.51 mm thick. A KiCad STEP export
-including copper, pads and solder mask measures 1.61 mm overall. The model
-seats the substrate 0.05 mm above the bosses and allows 0.05 mm above it
-for the outer layers. Confirm the final stackup and tolerances with the
-manufacturer. The board-only solid omits the outer layers in collision checks.
-Hole-position checks do not establish fastener clearance, solder-joint
-clearance, board functionality, or assembly readiness.
+`complete_study_board.step` exports the PCB substrate, and
+`complete_study_assembly.step` exports the board with the available mounted
+component models. Both FreeCAD variants place the integrated board at the
+52 × 75 mm electronics deck. The fit checker verifies connector-pin openings
+and mounting-hole positions. These geometric checks do not establish board
+function, fastener access, final solder clearance, or physical fit of unmodeled
+parts.
 
 ## Project libraries
 
