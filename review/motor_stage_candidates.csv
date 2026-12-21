@@ -1,0 +1,7 @@
+Reference,Value,Manufacturer,Part number,Footprint,Status
+U1,Dual H-bridge,Texas Instruments,DRV8833PWP,Package_SO:TSSOP-16-1EP_4.4x5mm_P0.65mm,Candidate verify exposed pad dimensions and thermal layout
+R1 R2,0.2 ohm 1W 1%,Vishay,WSL2512R2000FEA,Resistor_SMD:R_2512_6332Metric,Candidate verify derating and pulse energy
+C1 C4,10uF 25V X5R,Murata,GRM21BR61E106KA73L,Capacitor_SMD:C_0805_2012Metric,Candidate verify effective VM capacitance under DC bias
+C2,2.2uF 16V X5R,Murata,GRM21BR61C225KA88L,Capacitor_SMD:C_0805_2012Metric,Candidate verify VINT capacitance and bias
+C3,10nF 25V X7R,Murata,GRM188R71E103KA01D,Capacitor_SMD:C_0603_1608Metric,Candidate verify package and charge pump loop
+J1 J2 J3 J4 J5,2-pin vertical JST XH,JST,B2B-XH-A,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,Candidate verify orientation and 3A connector rating with wire

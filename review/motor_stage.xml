@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/home/bayazid/Documents/supercar/review/motor_stage.kicad_sch</source>
-    <date>2026-12-21T22:07:57</date>
+    <date>2026-12-21T22:15:02</date>
     <tool>Eeschema 10.0.9</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -25,9 +25,10 @@
   </design>
   <components>
     <comp ref="C1">
-      <value>10uF min VM bypass</value>
+      <value>10uF 25V VM bypass</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
-        <field name="Footprint"/>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -47,8 +48,9 @@
     </comp>
     <comp ref="C2">
       <value>2.2uF VINT bypass</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
-        <field name="Footprint"/>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -68,8 +70,9 @@
     </comp>
     <comp ref="C3">
       <value>10nF VCP bypass</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
       <fields>
-        <field name="Footprint"/>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -87,10 +90,33 @@
         </unit>
       </units>
     </comp>
+    <comp ref="C4">
+      <value>10uF 25V VM bypass</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Powertrain" part="TwoPin" description=""/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="motor_stage.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9b7d4d1c-3470-5a68-a80e-89e2f7b45846</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
     <comp ref="J1">
       <value>Motor A</value>
+      <footprint>Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</footprint>
       <fields>
-        <field name="Footprint"/>
+        <field name="Footprint">Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -110,8 +136,9 @@
     </comp>
     <comp ref="J2">
       <value>Motor B optional</value>
+      <footprint>Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</footprint>
       <fields>
-        <field name="Footprint"/>
+        <field name="Footprint">Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -131,8 +158,9 @@
     </comp>
     <comp ref="J3">
       <value>Motor supply</value>
+      <footprint>Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</footprint>
       <fields>
-        <field name="Footprint"/>
+        <field name="Footprint">Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -152,8 +180,9 @@
     </comp>
     <comp ref="J4">
       <value>Control</value>
+      <footprint>Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</footprint>
       <fields>
-        <field name="Footprint"/>
+        <field name="Footprint">Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -173,8 +202,9 @@
     </comp>
     <comp ref="J5">
       <value>Logic and fault</value>
+      <footprint>Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</footprint>
       <fields>
-        <field name="Footprint"/>
+        <field name="Footprint">Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -194,8 +224,9 @@
     </comp>
     <comp ref="R1">
       <value>0.2R sense A</value>
+      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
       <fields>
-        <field name="Footprint"/>
+        <field name="Footprint">Resistor_SMD:R_2512_6332Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -215,8 +246,9 @@
     </comp>
     <comp ref="R2">
       <value>0.2R sense B</value>
+      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
       <fields>
-        <field name="Footprint"/>
+        <field name="Footprint">Resistor_SMD:R_2512_6332Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -333,6 +365,7 @@
     <net code="3" name="GND" class="Default">
       <node ref="C1" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="C2" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C4" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="J3" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R1" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R2" pin="2" pinfunction="2_2" pintype="passive"/>
@@ -383,6 +416,7 @@
     <net code="14" name="VM" class="Default">
       <node ref="C1" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="C3" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C4" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="J3" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="12" pinfunction="VM_12" pintype="passive"/>
     </net>

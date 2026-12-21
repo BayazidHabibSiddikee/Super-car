@@ -70,8 +70,8 @@ and connects the exposed pad to ground. The nSLEEP line is tied to an
 external 3.3 V logic supply. This assumes correct startup, shutdown and
 power sequencing and needs validation. nFAULT is brought out but the present
 controller has no assigned input for monitoring it. It needs a pull-up and
-an agreed host interface before use. The connector and passive footprints and
-part numbers are not selected. The provisional IC footprint must be checked
+an agreed host interface before use. Candidate connectors and passive parts are listed in
+`motor_stage_candidates.csv`. They require electrical and footprint validation. The provisional IC footprint must be checked
 against the selected package drawing. Motor supply, reverse polarity, fusing,
 regulator, decoupling for the complete system and the PCB layout are absent.
 KiCad ERC verifies symbol connections, not voltage ratings, current capacity,
@@ -128,3 +128,13 @@ against the required LC range. The 25 V input capacitor and 100 nF input
 bypass also need their effective capacitance and layout verified. The EVM
 uses a 3.3 V output and 2 oz copper, so its test results cannot certify this
 5 V design or a different board.
+
+The motor-stage study now has two nominal 10 µF, 25 V VM capacitors. Their
+effective capacitance at operating voltage, temperature and tolerance needs
+to meet the driver requirement. At 1 A, a 0.2 Ω sense resistor dissipates
+0.2 W ideally. The selected 1 W candidate still needs pulse, ambient and
+PCB thermal derating. The candidate JST XH header is rated 3 A with AWG 22
+wire according to [JST](https://www.jst-mfg.com/product/pdf/eng/eXH.pdf),
+but actual connector, crimp, wire and transient currents must all be checked.
+None of these candidate part numbers establishes distributor availability or
+that a PCB assembly service will fit through-hole connectors.

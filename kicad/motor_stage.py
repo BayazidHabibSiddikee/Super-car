@@ -63,7 +63,8 @@ label('GND',76.2,96.52,0)
 # Discrete component and wire interfaces. Footprints and part numbers are TBD.
 two=[(1,'1',-5.08,0,0),(2,'2',5.08,0,180)]
 symbol('TwoPin',two,2.54,1.27)
-components=[('C1','10uF min VM bypass','VM','GND'),
+components=[('C1','10uF 25V VM bypass','VM','GND'),
+            ('C4','10uF 25V VM bypass','VM','GND'),
             ('C2','2.2uF VINT bypass','VINT','GND'),
             ('C3','10nF VCP bypass','VCP','VM'),
             ('R1','0.2R sense A','SENSE_A','GND'),
@@ -74,9 +75,17 @@ components=[('C1','10uF min VM bypass','VM','GND'),
             ('J4','Control','FWD','REV'),
             ('J5','Logic and fault','LOGIC_3V3','FAULT')]
 for i,(ref,value,a,b) in enumerate(components):
-    x=147.32 if i<5 else 220.98
+    x=round(139.7+(i//5)*60.96,2)
     y=round(50.8+(i%5)*15.24,2)
-    part(ref,'TwoPin',value,x,y,two)
+    if ref in ('C1','C2','C4'):
+        footprint = 'Capacitor_SMD:C_0805_2012Metric'
+    elif ref == 'C3':
+        footprint = 'Capacitor_SMD:C_0603_1608Metric'
+    elif ref.startswith('R'):
+        footprint = 'Resistor_SMD:R_2512_6332Metric'
+    else:
+        footprint = 'Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical'
+    part(ref,'TwoPin',value,x,y,two,footprint)
     label(a,round(x-5.08,2),y,180)
     label(b,round(x+5.08,2),y,0)
 text_note('REVIEW ONLY - no completed PCB or validated part selection',15,15)
