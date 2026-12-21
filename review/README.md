@@ -118,3 +118,8 @@ The six sampled steering poses report no intersections. These results do not
 establish continuous-motion clearance, physical fit, camera view or function.
 The single-motor model removes one motor placeholder and still needs a complete
 single-motor axle and drive design.
+
+The verification script returns a nonzero exit status when KiCad reports
+violations, a CAD calculation fails, or a model contains overlapping solids.
+It checks both variants and reports all results before exiting. A clean run
+would still require physical fit, electrical and operational testing.

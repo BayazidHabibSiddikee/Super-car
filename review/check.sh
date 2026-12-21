@@ -1,27 +1,28 @@
 #!/bin/bash
-set -eu
-cd "$(dirname "$0")/.."
+# Rebuild and review both CAD variants. Nonzero means the design needs work.
+set -u
+cd "$(dirname "$0")/.." || exit 1
+status=0
+cli() {
+    flatpak run --filesystem="$PWD" --command=kicad-cli org.kicad.KiCad "$@"
+}
 if flatpak info org.kicad.KiCad >/dev/null 2>&1; then
-    cli() {
-        flatpak run --filesystem="$PWD" --command=kicad-cli org.kicad.KiCad "$@"
-    }
-    cli version
-    cli pcb drc --output review/v2.drc FPV_RC_Carrier_46x32_v2.kicad_pcb
-    cli pcb drc --output review/fixture.drc review/fit_fixture.kicad_pcb
-    cli sch erc --output review/carrier.erc review/carrier_v4.kicad_sch
-    cli pcb drc --schematic-parity --output review/carrier.drc review/carrier_v4.kicad_pcb
-    grep 'Found ' review/*.drc
+    cli version || status=1
+    cli pcb drc --exit-code-violations --output review/v2.drc FPV_RC_Carrier_46x32_v2.kicad_pcb || status=1
+    cli pcb drc --exit-code-violations --output review/fixture.drc review/fit_fixture.kicad_pcb || status=1
+    cli sch erc --exit-code-violations --output review/carrier.erc review/carrier_v4.kicad_sch || status=1
+    cli pcb drc --schematic-parity --exit-code-violations --output review/carrier.drc review/carrier_v4.kicad_pcb || status=1
 else
-    echo 'KiCad pending'
+    echo 'KiCad is unavailable' >&2
+    status=1
 fi
 if flatpak info org.freecad.FreeCAD >/dev/null 2>&1; then
-    flatpak run --filesystem="$PWD" --command=sh org.freecad.FreeCAD -c '
-        cd "$1"
-        ls /app/bin | grep -i freecad
-        cmd=$(command -v FreeCADCmd || command -v freecadcmd || command -v freecad)
-        "$cmd" -c "exec(open(\"freecad/Enzo_FPV_v4.py\").read())"
-    ' sh "$PWD"
-    cat review/fit.json
+    for variant in single dual; do
+        SUPERCAR_VARIANT="$variant" flatpak run --filesystem="$PWD" --command=FreeCADCmd org.freecad.FreeCAD -c 'exec(open("freecad/Enzo_FPV_v4.py").read())' || status=1
+    done
+    python3 review/check_fit.py || status=1
 else
-    echo 'FreeCAD pending'
+    echo 'FreeCAD is unavailable' >&2
+    status=1
 fi
+exit "$status"
