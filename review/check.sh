@@ -12,6 +12,7 @@ if flatpak info org.kicad.KiCad >/dev/null 2>&1; then
     cli pcb drc --exit-code-violations --output review/fixture.drc review/fit_fixture.kicad_pcb || status=1
     cli sch erc --exit-code-violations --output review/carrier.erc review/carrier_v4.kicad_sch || status=1
     cli pcb drc --schematic-parity --exit-code-violations --output review/carrier.drc review/carrier_v4.kicad_pcb || status=1
+    cli pcb export step --board-only --force --output review/carrier_v4_board.step review/carrier_v4.kicad_pcb || status=1
 else
     echo 'KiCad is unavailable' >&2
     status=1
@@ -20,6 +21,7 @@ if flatpak info org.freecad.FreeCAD >/dev/null 2>&1; then
     for variant in single dual; do
         SUPERCAR_VARIANT="$variant" flatpak run --filesystem="$PWD" --command=FreeCADCmd org.freecad.FreeCAD -c 'exec(open("freecad/Enzo_FPV_v4.py").read())' || status=1
     done
+    flatpak run --filesystem="$PWD" --command=FreeCADCmd org.freecad.FreeCAD -c 'exec(open("review/check_board_fit.py").read())' || status=1
     python3 review/check_fit.py || status=1
 else
     echo 'FreeCAD is unavailable' >&2

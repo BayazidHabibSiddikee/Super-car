@@ -131,3 +131,18 @@ rays, all at -20 degrees, where the body and wheels enter the view. The center
 and other sampled rays are clear. This is a geometric sample based on an assumed
 lens position and orientation. The real lens field of view, image, mounting
 angle and moving parts need physical testing.
+
+## PCB transfer into FreeCAD
+
+`carrier_v4_board.step` is exported from the current KiCad carrier with
+`kicad-cli pcb export step --board-only`. Both FreeCAD variants import that
+solid and place it at x=-16..16, y=68..114 mm. `check_board_fit.py` checks
+that the imported solid contains the 29 connector holes listed in the CSV
+and the four mounting holes at their expected coordinates. The export does
+not contain mounted component models. The ESP32-CAM and sockets remain
+simplified placeholders.
+
+The STEP export measures 1.51 mm thick, while the KiCad board general setting
+states 1.6 mm. The stackup and manufacturer specification need reconciliation.
+Hole-position checks do not establish fastener clearance, solder-joint
+clearance, board functionality, or assembly readiness.
