@@ -58,6 +58,74 @@
     "Tail_Lens_R": 1,
     "Tail_Lens_L": 1
   },
+  "clearances_mm": {
+    "ESP32CAM_Board_Ref": {
+      "Windshield_Glass": 5.668,
+      "Side_Glass_R": 12.543,
+      "Side_Glass_L": 12.543,
+      "Body_Shell": 2.174
+    },
+    "Socket_J1": {
+      "Windshield_Glass": 12.033,
+      "Side_Glass_R": 36.701,
+      "Side_Glass_L": 15.413,
+      "Body_Shell": 10.5
+    },
+    "Socket_J2": {
+      "Windshield_Glass": 12.033,
+      "Side_Glass_R": 15.413,
+      "Side_Glass_L": 36.701,
+      "Body_Shell": 10.5
+    }
+  },
+  "esp32_rear_shift_check_mm": {
+    "-2": {
+      "body_clearance_mm": 1.647,
+      "body_intersection_mm3": 0
+    },
+    "-4": {
+      "body_clearance_mm": 1.132,
+      "body_intersection_mm3": 0
+    },
+    "-6": {
+      "body_clearance_mm": 0.636,
+      "body_intersection_mm3": 0
+    },
+    "-8": {
+      "body_clearance_mm": 0.167,
+      "body_intersection_mm3": 0
+    },
+    "-10": {
+      "body_clearance_mm": 0.0,
+      "body_intersection_mm3": 4.653
+    },
+    "-12": {
+      "body_clearance_mm": 0.0,
+      "body_intersection_mm3": 30.494
+    }
+  },
+  "esp32_lower_shift_check_mm": {
+    "-0.5": {
+      "body_clearance_mm": 2.656,
+      "pcb_clearance_mm": 2.55,
+      "pcb_intersection_mm3": 0
+    },
+    "-1.0": {
+      "body_clearance_mm": 3.138,
+      "pcb_clearance_mm": 2.55,
+      "pcb_intersection_mm3": 0
+    },
+    "-1.5": {
+      "body_clearance_mm": 3.62,
+      "pcb_clearance_mm": 2.55,
+      "pcb_intersection_mm3": 0
+    },
+    "-2.0": {
+      "body_clearance_mm": 4.102,
+      "pcb_clearance_mm": 2.55,
+      "pcb_intersection_mm3": 0
+    }
+  },
   "steering": {
     "status": "not evaluated: steering.py is not included in the order package"
   },

@@ -52,6 +52,9 @@ Gerbers and BOM in the fabricator's preview before placing a paid order.
 - `Enzo_FPV_v4.py` — source generator for both variants.
 
 The models contain simplified motor, battery, ESP32-CAM, OV2640, and charger envelopes.
+The ESP32-CAM uses the 8.5 mm socket-header housing height in the fit model;
+the modeled board-to-shell clearance is about 2.1 mm. Verify it with the exact
+ESP32-CAM module and printed body before final assembly.
 The charger daughterboard sits inside the rear lower cavity, with USB-C facing
 the rear opening. The IP2326 and inductor are package envelopes because their
 STEP models are unavailable locally. Check the purchased parts and cable fit

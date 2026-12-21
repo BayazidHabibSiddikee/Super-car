@@ -373,7 +373,7 @@ def build_electronics_ref():
         # KiCad footprints are at y=30.33 mm; their eight pads span +17.78 mm.
         # STEP-to-car transform is y_car=137-y_KiCad.
         add(g_elec, "Socket_"+ref, box(x-1.27,x+1.27,88.89,106.67,
-            board_top,pcb_z+10.1))
+            board_top,pcb_z+8.5))
     add(g_elec, "Electronics_Deck", deck, (0.1, 0.45, 0.25))
     add(g_elec, "Integrated_PCB_52x75", board, (0.05, 0.35, 0.15), 20)
     # Flat charger daughterboard inside the rear lower cavity. The board is turned
@@ -387,7 +387,7 @@ def build_electronics_ref():
     # KiCad's local model library lacks these two packages; add body envelopes.
     add(g_elec, "IP2326_QFN24_Envelope", box(-2,2,16,20,10.6,11.8), (0.15,0.15,0.18), 0)
     add(g_elec, "Boost_Inductor_7345_Envelope", box(5.35,12.65,14.35,21.65,10.6,16.6), (0.18,0.18,0.2), 0)
-    add(g_elec, "ESP32CAM_Board_Ref", box(-13.5, 13.5, 70.75, 111.25, pcb_z+10.1, pcb_z+15.1), (0.1, 0.1, 0.1), 0)
+    add(g_elec, "ESP32CAM_Board_Ref", box(-13.5, 13.5, 70.75, 111.25, pcb_z+8.5, pcb_z+13.5), (0.1, 0.1, 0.1), 0)
     add(g_elec, "MH_M18_Ref", box(1, 23, 114.5, 128.5, DECK_Z1, 31), (0.5, 0.2, 0.2), 30)
     add(g_elec, "JQ6500_Ref", box(-24, 0, 114.5, 128.5, DECK_Z1, 31), (0.5, 0.2, 0.2), 30)
     # Forward-facing camera board sits inside a protective pod on top of the roof.
@@ -465,7 +465,7 @@ def sweep(results):
 
 def audit():
     import itertools, json
-    results = dict(invalid=[], intersections=[], failed=[], solids={})
+    results = dict(invalid=[], intersections=[], failed=[], solids={}, clearances_mm={})
     for name, shape in PARTS.items():
         results["solids"][name] = len(shape.Solids)
         if not shape.isValid() or not shape.Solids:
@@ -482,6 +482,34 @@ def audit():
                 results["intersections"].append([a,b,round(volume,5)])
         except Exception as e:
             results["failed"].append([a,b,str(e)])
+    shell_targets = [n for n in PARTS if n == "Body_Shell" or "Glass" in n]
+    for module in ("ESP32CAM_Board_Ref", "Socket_J1", "Socket_J2"):
+        results["clearances_mm"][module] = {}
+        for target in shell_targets:
+            try:
+                results["clearances_mm"][module][target] = round(PARTS[module].distToShape(PARTS[target])[0], 3)
+            except Exception as e:
+                results["failed"].append([module,target,"clearance",str(e)])
+    esp_shift_check = {}
+    for dy in (-2,-4,-6,-8,-10,-12):
+        test_shape = PARTS["ESP32CAM_Board_Ref"].copy()
+        test_shape.translate(V(0,dy,0))
+        body = PARTS["Body_Shell"]
+        esp_shift_check[str(dy)] = {
+            "body_clearance_mm": round(test_shape.distToShape(body)[0],3),
+            "body_intersection_mm3": round(sum(s.Volume for s in test_shape.common(body).Solids),3)
+        }
+    results["esp32_rear_shift_check_mm"] = esp_shift_check
+    esp_height_check = {}
+    for dz in (-0.5,-1.0,-1.5,-2.0):
+        test_shape = PARTS["ESP32CAM_Board_Ref"].copy()
+        test_shape.translate(V(0,0,dz))
+        esp_height_check[str(dz)] = {
+            "body_clearance_mm": round(test_shape.distToShape(PARTS["Body_Shell"])[0],3),
+            "pcb_clearance_mm": round(test_shape.distToShape(PARTS["Integrated_PCB_52x75"])[0],3),
+            "pcb_intersection_mm3": round(sum(s.Volume for s in test_shape.common(PARTS["Integrated_PCB_52x75"]).Solids),3)
+        }
+    results["esp32_lower_shift_check_mm"] = esp_height_check
     sweep(results)
     # Sample rays from the nominal lens face. This checks a selected field of
     # view and cannot establish the real camera's optics or aiming accuracy.
