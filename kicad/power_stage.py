@@ -26,9 +26,10 @@ two = [(1,'1',-5.08,0,0), (2,'2',5.08,0,180)]
 symbol('TwoPin',two,2.54,1.27)
 components = [
  ('C1','Input 22uF provisional','VIN_PROTECTED','GND'),
- ('C2','Output 22uF provisional','VOUT_5V','GND'),
+ ('C2','Output 22uF 10V min','VOUT_5V','GND'),
+ ('C4','Output 22uF 10V min','VOUT_5V','GND'),
  ('C3','Boot 100nF','BOOT','SW'),
- ('L1','Inductor TBD','SW','VOUT_5V'),
+ ('L1','4.7uH inductor provisional','SW','VOUT_5V'),
  ('R1','73.2k 1pct provisional','VOUT_5V','FB'),
  ('R2','10k 1pct provisional','FB','GND'),
  ('R3','100k EN upper provisional','VIN_PROTECTED','EN'),
@@ -38,8 +39,8 @@ components = [
  ('J2','5V output','VOUT_5V','GND'),
  ('J3','Power good 5V logic','PG_5V','GND')]
 for i,(ref,value,a,b) in enumerate(components):
-    x = 147.32 if i < 6 else 220.98
-    y = round(45.72+(i%6)*15.24,2)
+    x = round(139.7+(i//5)*60.96,2)
+    y = round(45.72+(i%5)*15.24,2)
     part(ref,'TwoPin',value,x,y,two)
     label(a,round(x-5.08,2),y,180)
     label(b,round(x+5.08,2),y,0)

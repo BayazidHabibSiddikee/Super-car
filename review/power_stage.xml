@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/home/bayazid/Documents/supercar/review/power_stage.kicad_sch</source>
-    <date>2026-12-21T22:09:53</date>
+    <date>2026-12-21T22:11:24</date>
     <tool>Eeschema 10.0.9</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -46,7 +46,7 @@
       </units>
     </comp>
     <comp ref="C2">
-      <value>Output 22uF provisional</value>
+      <value>Output 22uF 10V min</value>
       <fields>
         <field name="Footprint"/>
         <field name="Datasheet"/>
@@ -78,6 +78,27 @@
       <property name="Sheetfile" value="power_stage.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
       <tstamps>577c6152-e720-5d12-8acc-ea30b922c7cd</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C4">
+      <value>Output 22uF 10V min</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PowerSupply" part="TwoPin" description=""/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="power_stage.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5d0ea78c-0830-5a38-a096-39db76b3a309</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -151,7 +172,7 @@
       </units>
     </comp>
     <comp ref="L1">
-      <value>Inductor TBD</value>
+      <value>4.7uH inductor provisional</value>
       <fields>
         <field name="Footprint"/>
         <field name="Datasheet"/>
@@ -361,6 +382,7 @@
     <net code="4" name="GND" class="Default">
       <node ref="C1" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="C2" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C4" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="J1" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="J2" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="J3" pin="2" pinfunction="2_2" pintype="passive"/>
@@ -387,6 +409,7 @@
     </net>
     <net code="8" name="VOUT_5V" class="Default">
       <node ref="C2" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C4" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="J2" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="L1" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R1" pin="1" pinfunction="1_1" pintype="passive"/>

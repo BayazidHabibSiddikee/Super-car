@@ -88,8 +88,13 @@ selection and layout guidance. The 73.2 kΩ/10 kΩ feedback divider gives
 power-good operation. PG is pulled to the 5 V rail and must be level-shifted
 before connection to any ESP32 3.3 V GPIO.
 
-The inductor value and rating are deliberately unspecified. The 22 µF input
-and output capacitors and 100 kΩ enable divider are placeholders pending a
+The schematic now uses TI table 8-2 nominal values for a 5 V output,
+4.7 µH and two 22 µF output capacitors. The table requires their effective
+L × C product to remain between 50 and 200 µH·µF. At exactly 4.7 µH, the
+total effective output capacitance must therefore be 10.64–42.55 µF. Actual
+inductor tolerance, DC bias, temperature and capacitor derating must be
+included. The inductor part and saturation rating remain unspecified. The
+22 µF input capacitor and 100 kΩ enable divider are placeholders pending a
 complete design. At 8.4 V the ideal divider puts EN at 4.2 V, before the
 chip's internal currents and transients. The EN pin has a 5.5 V recommended
 maximum, so the divider and input protection must be checked together over
@@ -100,3 +105,12 @@ thermal layout and full-system decoupling. In particular, capacitor DC-bias
 derating, loop stability, ripple, startup and 5 V rail excursions under servo
 and camera load remain unverified. ERC and netlist checks prove connectivity,
 not a safe or functioning regulator. Do not build this schematic as-is.
+
+For an illustrative 4.7 µH inductor at 600 kHz and ideal 5 V output, the
+calculated inductor ripple is approximately 0.41 A peak-to-peak at 6.5 V
+input and 0.72 A at 8.4 V input. At 3 A output, the latter corresponds to
+3.36 A peak before tolerances, bias-dependent inductance and transients.
+This is a sizing illustration, not a selected component. TI recommends
+considering an inductor saturation rating at least as high as the switch
+current limit for a conservative design. Verify the actual limit and selected
+inductor's temperature and saturation curves before release.
