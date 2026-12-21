@@ -139,7 +139,7 @@ def build_body():
     # Cut the complete shell so the ribbon can pass through both surfaces.
     shell = shell.cut(box(-2.5, 2.5, 91, 96, 44, 56))
     # Rear-facing USB-C charging access for the separate 2S charger board.
-    shell = shell.cut(box(-6.0, 6.0, -3.0, 6.0, 24.0, 29.0))
+    shell = shell.cut(box(-6.0, 6.0, -2.0, 8.0, 10.0, 15.0))
 
     # wheel arches: round holes in the side walls sized for the 34 mm wheels
     for sg in (-1, 1):
@@ -241,7 +241,8 @@ def build_chassis():
         for y in (66.0, 133.0):
             ch = ch.fuse(cyl(2.8, DECK_Z0 - PLATE_Z1, sg * 23.0, y, PLATE_Z1))
             ch = ch.cut(cyl(0.85, 7, sg * 23, y, DECK_Z0 - 6))
-        ch = ch.fuse(cyl(2.5, 23.6 - PLATE_Z1, sg * 17.0, 24.0, PLATE_Z1))
+        # Keep the rear electronics bay clear for the flat charger daughterboard.
+        ch = ch.fuse(cyl(2.5, 23.6 - PLATE_Z1, sg * 24.0, 24.0, PLATE_Z1))
         # rear N20 motor tunnels (one motor per rear wheel, transverse, shaft straight into the wheel)
         xa, xb = sorted((sg * 1.5, sg * 26.5))
         blk = box(xa, xb, 41, 57, PLATE_Z1, 23.6)
@@ -375,10 +376,17 @@ def build_electronics_ref():
             board_top,pcb_z+10.1))
     add(g_elec, "Electronics_Deck", deck, (0.1, 0.45, 0.25))
     add(g_elec, "Integrated_PCB_52x75", board, (0.05, 0.35, 0.15), 20)
-    # External rear daughterboard, shown edge-on (1.6 mm board thickness).
-    # Its USB-C edge meets the rear shell slot; protective housing/retainer is pending.
-    charger = box(-0.8,0.8,-33,-3,5,47)
-    add(g_elec, "USB_C_2S_Charger_PCB_42x30_Envelope", charger, (0.08,0.28,0.12), 20)
+    # Flat charger daughterboard inside the rear lower cavity. The board is turned
+    # 180 degrees in-plane: its USB-C connector faces the rear opening at y=0.
+    charger = Part.read(os.path.join(root, "review", "usb_c_charger_board.step"))
+    if not charger.isValid() or not charger.Solids:
+        raise ValueError("Invalid charger board STEP export")
+    # KiCad STEP uses X=0..42, Y=-30.575..0; rotate in-plane so USB-C faces rear.
+    charger.translate(V(-21, 33, 9))
+    add(g_elec, "USB_C_2S_Charger_Assembly_Ref", charger, (0.08,0.28,0.12), 20)
+    # KiCad's local model library lacks these two packages; add body envelopes.
+    add(g_elec, "IP2326_QFN24_Envelope", box(-2,2,16,20,10.6,11.8), (0.15,0.15,0.18), 0)
+    add(g_elec, "Boost_Inductor_7345_Envelope", box(5.35,12.65,14.35,21.65,10.6,16.6), (0.18,0.18,0.2), 0)
     add(g_elec, "ESP32CAM_Board_Ref", box(-13.5, 13.5, 70.75, 111.25, pcb_z+10.1, pcb_z+15.1), (0.1, 0.1, 0.1), 0)
     add(g_elec, "MH_M18_Ref", box(1, 23, 114.5, 128.5, DECK_Z1, 31), (0.5, 0.2, 0.2), 30)
     add(g_elec, "JQ6500_Ref", box(-24, 0, 114.5, 128.5, DECK_Z1, 31), (0.5, 0.2, 0.2), 30)

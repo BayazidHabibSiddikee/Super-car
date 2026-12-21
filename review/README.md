@@ -52,9 +52,10 @@ Gerbers and BOM in the fabricator's preview before placing a paid order.
 - `Enzo_FPV_v4.py` — source generator for both variants.
 
 The models contain simplified motor, battery, ESP32-CAM, OV2640, and charger envelopes.
-The 42x30 mm charger is shown edge-on at the rear port and projects 30 mm behind
-the body; its retainer and protective housing are not designed yet. Check that
-packaging before printing or ordering the board.
+The charger daughterboard sits inside the rear lower cavity, with USB-C facing
+the rear opening. The IP2326 and inductor are package envelopes because their
+STEP models are unavailable locally. Check the purchased parts and cable fit
+before printing or ordering the board.
 Verify the purchased module, motor can/shaft,
 fasteners, battery pack dimensions and camera cable bend before printing the
 full chassis. The camera ray check is a geometric estimate, not an optical test.
