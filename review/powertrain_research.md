@@ -159,3 +159,24 @@ complete audio connection. Component placement, motor voltage and stall
 current, regulator stability and power sequencing are not validated. The
 schematic uses passive pin types in its custom symbols, so a clean ERC checks
 basic connectivity only. Do not order or power it as a complete design.
+
+## Combined PCB staging file
+
+`complete_study.kicad_pcb` imports the 49 schematic footprints onto the
+original 32 × 46 mm board. The 27 new motor and regulator footprints are
+staged outside the outline on purpose. Only the original carrier tracks are
+present. The board is not routed, placed, thermally designed or ready to
+fabricate. The existing FreeCAD assembly uses the old carrier board, not this
+combined draft. The board dimensions, connectors and both motor options still
+need physical integration.
+
+The DRC reports 61 unconnected items and zero parity mismatches. KiCad's DRC
+reported no ordinary violations while all 27 new footprints were outside the
+outline. Therefore `check_complete_layout.py` also checks pad bounds and fails
+for every out-of-board footprint. Its pad test does not check complete
+component body overhang or heights. The custom inductor footprint uses a
+preliminary 8.4 × 3.5 mm pad arrangement from Würth's drawing, with a 2.5 mm
+inner gap. The drawing's restricted area is not yet encoded as a PCB keepout.
+Review the exact land pattern, 3D model, solder paste, restricted area and
+thermal requirements before placement. No part of this draft proves electrical
+operation or fabrication readiness.

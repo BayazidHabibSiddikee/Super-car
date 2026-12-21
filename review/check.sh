@@ -30,6 +30,8 @@ if flatpak info org.kicad.KiCad >/dev/null 2>&1; then
     else
         status=1
     fi
+    cli pcb drc --schematic-parity --exit-code-violations --output review/complete_study.drc review/complete_study.kicad_pcb || status=1
+    flatpak run --filesystem="$PWD" --command=python3 org.kicad.KiCad review/check_complete_layout.py || status=1
     cli pcb export step --board-only --force --output review/carrier_v4_board.step review/carrier_v4.kicad_pcb || status=1
 else
     echo 'KiCad is unavailable' >&2

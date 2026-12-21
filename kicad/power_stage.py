@@ -47,6 +47,10 @@ for i,(ref,value,a,b) in enumerate(components):
         footprint = 'Capacitor_SMD:C_0805_2012Metric'
     elif ref in ('C3','C5'):
         footprint = 'Capacitor_SMD:C_0603_1608Metric'
+    elif ref == 'L1':
+        footprint = 'Supercar:L_WE_LHMI_7050'
+    elif ref.startswith('J'):
+        footprint = 'Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical'
     elif ref.startswith('R'):
         footprint = 'Resistor_SMD:R_0603_1608Metric'
     else:

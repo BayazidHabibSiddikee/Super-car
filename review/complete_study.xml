@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/home/bayazid/Documents/supercar/review/complete_study.kicad_sch</source>
-    <date>2026-12-21T22:16:29</date>
+    <date>2026-12-21T22:18:00</date>
     <tool>Eeschema 10.0.9</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -563,8 +563,9 @@
     </comp>
     <comp ref="J41">
       <value>Protected battery</value>
+      <footprint>Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</footprint>
       <fields>
-        <field name="Footprint"/>
+        <field name="Footprint">Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -584,8 +585,9 @@
     </comp>
     <comp ref="J42">
       <value>5V output</value>
+      <footprint>Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</footprint>
       <fields>
-        <field name="Footprint"/>
+        <field name="Footprint">Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -605,8 +607,9 @@
     </comp>
     <comp ref="J43">
       <value>Power good 5V logic</value>
+      <footprint>Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</footprint>
       <fields>
-        <field name="Footprint"/>
+        <field name="Footprint">Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -626,8 +629,9 @@
     </comp>
     <comp ref="L41">
       <value>4.7uH WE 74437349047</value>
+      <footprint>Supercar:L_WE_LHMI_7050</footprint>
       <fields>
-        <field name="Footprint"/>
+        <field name="Footprint">Supercar:L_WE_LHMI_7050</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
