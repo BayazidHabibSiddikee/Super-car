@@ -53,3 +53,26 @@ The single-motor chassis now has a 2 mm stub-axle placeholder and support for
 the undriven wheel. Its retention, bearing surface and motor-to-wheel coupling
 remain unverified and it does not prove a functioning drive. Both chassis options and the PCB require
 new electrical and mechanical design work followed by prototype testing.
+
+## Motor-stage schematic study
+
+The separate `motor_stage.kicad_sch` is a provisional DRV8833PWP circuit
+for one motor on J1 or two motors on J1 and J2. It is not yet integrated
+into the carrier, and has no PCB layout. The sense resistors are provisionally
+0.2 Ω, corresponding to approximately 1 A nominal chopping threshold using
+TI's 0.2 V relation. Select their actual value, power rating and thermal
+layout for the specific motors and tolerances. Check motor startup torque.
+Both bridges share the FWD and REV signals. Because the motors face opposite
+directions, their wiring polarity must be set so the wheels turn together.
+
+The schematic includes VM bypass, VINT bypass and the VCP-to-VM capacitor,
+and connects the exposed pad to ground. The nSLEEP line is tied to an
+external 3.3 V logic supply. This assumes correct startup, shutdown and
+power sequencing and needs validation. nFAULT is brought out but the present
+controller has no assigned input for monitoring it. It needs a pull-up and
+an agreed host interface before use. The connector and passive footprints and
+part numbers are not selected. The provisional IC footprint must be checked
+against the selected package drawing. Motor supply, reverse polarity, fusing,
+regulator, decoupling for the complete system and the PCB layout are absent.
+KiCad ERC verifies symbol connections, not voltage ratings, current capacity,
+thermal performance or physical operation.
