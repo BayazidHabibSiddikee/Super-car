@@ -8,12 +8,12 @@ Flash `firmware/FPV_Car_DFPlayer_AutoResume.ino` to the AI-Thinker ESP32-CAM.
 | Version | Key Changes |
 |---------|-------------|
 | v1 | Basic WS :80 + MJPEG :81, JQ6500 UART, horn auto-resume, 250 ms failsafe |
-| v2 | Preferences config, watchdog, OTA, battery monitor, Wi-Fi reconnect, DFPlayer ACK, status LED, telemetry |
+| v2 | Preferences config, watchdog, OTA, Wi-Fi reconnect, DFPlayer TX, status LED, telemetry |
 
 ## Required Libraries (Arduino Library Manager)
 
 - `ESPAsyncWebServer` & `AsyncTCP` (ESP32Async / mathieucarbou)
-- `ArduinoJson` v7.x
+- `ArduinoJson` 6.21.5
 - `Preferences` (built-in with ESP32 core)
 - `esp_task_wdt` (built-in with ESP32 core)
 - `ESPmDNS` (built-in with ESP32 core)
@@ -38,11 +38,11 @@ Flash `firmware/FPV_Car_DFPlayer_AutoResume.ino` to the AI-Thinker ESP32-CAM.
 | GPIO 14 | M1_FWD (N20 forward) | Timer 1, Ch 2, 8-bit | RZ7889 BI |
 | GPIO 15 | M1_REV (N20 reverse) | Timer 1, Ch 3, 8-bit | RZ7889 FI |
 | GPIO 13 | SERVO (SG92R) | Timer 2, Ch 4, 16-bit | 50 Hz, 1.0–2.0 ms |
-| GPIO 12 | HORN_TRIG | Digital | GPIO 12 LOW/floating at boot |
-| GPIO 16 | DF_TX (JQ_RX) | UART2 TX | 1 kΩ resistor to DFPlayer RX |
+| GPIO 12 | DF_TX | UART2 TX | J3.3 via 1 kΩ. Must stay low at reset. |
+| GPIO 16 | Reserved | NC | Leave disconnected |
 | GPIO 4 | LIGHTS | Digital | Headlights + onboard flash (shared w/ status LED) |
 | GPIO 2 | TAILLIGHT | Digital | Brake/reverse |
-| GPIO 34 | BAT_ADC | Analog | Battery voltage divider (ADC1_CH6) |
+| GPIO 34 | Y8 | Input | Camera data only |
 | GPIO 1 & 3 | UART | Programming header | Kept free for flashing |
 | GPIO 0 | IO0_BOOT | Flash mode | Jumper to GND to flash |
 
@@ -91,19 +91,17 @@ Telemetry is pushed automatically every 500 ms and on `{"C":"get"}`:
 
 Camera stream: `http://192.168.4.1:81/stream`
 
-## DFPlayer / JQ6500 UART Driver
+## V4 audio
 
-10-byte DFPlayer packets or 6-byte JQ6500 packets sent over `HardwareSerial dfSerial(2)` on GPIO 16.
+The sketch transmits 10-byte DFPlayer commands on GPIO12 without feedback.
+The horn uses track 1. No dedicated trigger wire is needed. Disconnect any
+receiver that biases the boot strap high and qualify the interface before use.
 
 DFPlayer commands:
 - `0x12` play track `/mp3/NNNN.mp3`
 - `0x06` set volume 0–30
 - `0x0E` pause
 - `0x0D` resume
-
-JQ6500 commands:
-- `7E 04 03 [hi] [lo] EF` play track
-- `7E 03 06 [vol] EF` set volume
 
 ## Auto-Resume State Machine
 
@@ -117,10 +115,10 @@ Music is **not** auto-started if it was paused before the horn.
 
 ## Battery Monitoring
 
-ADC on GPIO 34 reads voltage through a 100k/100k divider on the 2S Li-ion pack.
-- Low threshold: 6.5 V (hardcoded in firmware)
-- Telemetry reports voltage in volts
-- Low battery prints warning to Serial
+GPIO34 carries camera data. Do not connect a divider there. The previous
+equal-resistor divider would produce 4.2 V from 8.4 V. Battery telemetry
+fields report JSON null when present. There is no software low-voltage warning
+or cutoff. A separate sensing circuit still needs to be designed and tested.
 
 ## Flashing
 
@@ -141,5 +139,5 @@ ADC on GPIO 34 reads voltage through a 100k/100k divider on the 2S Li-ion pack.
 3. Send `{"H":1}` → horn over music; release → music resumes after 1.5 s
 4. Drive: `{"T":150,"S":-20}` → forward + left steer; taillights reverse on throttle < -deadzone
 5. Disconnect phone → car stops within failsafe_ms (failsafe)
-6. Check telemetry: `{"C":"get"}` → returns battery V, RSSI, uptime, config
+6. Check telemetry: `{"C":"get"}` → returns RSSI, uptime, config
 7. OTA: re-upload firmware via ArduinoOTA without USB cable

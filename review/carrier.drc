@@ -1,0 +1,93 @@
+** Drc report for carrier_v4.kicad_pcb **
+** Created on 2026-12-21T03:17:52 **
+** Report includes: Errors, Warnings **
+
+** Found 22 DRC violations **
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Supercar'
+    Local override; warning
+    @(2.5000 mm, 2.5000 mm): Footprint H1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Supercar'
+    Local override; warning
+    @(29.5000 mm, 2.5000 mm): Footprint H2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Supercar'
+    Local override; warning
+    @(2.5000 mm, 43.5000 mm): Footprint H3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Supercar'
+    Local override; warning
+    @(29.5000 mm, 43.5000 mm): Footprint H4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Supercar'
+    Local override; warning
+    @(4.5700 mm, 7.3300 mm): Footprint J1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Supercar'
+    Local override; warning
+    @(27.4300 mm, 7.3300 mm): Footprint J2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Supercar'
+    Local override; warning
+    @(14.0000 mm, 7.3300 mm): Footprint J3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Supercar'
+    Local override; warning
+    @(23.0000 mm, 7.3300 mm): Footprint J4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Supercar'
+    Local override; warning
+    @(8.0000 mm, 12.4100 mm): Footprint R1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Supercar'
+    Local override; warning
+    @(17.0000 mm, 12.4100 mm): Footprint R7
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Supercar'
+    Local override; warning
+    @(8.0000 mm, 14.9500 mm): Footprint R2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Supercar'
+    Local override; warning
+    @(17.0000 mm, 14.9500 mm): Footprint R8
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Supercar'
+    Local override; warning
+    @(8.0000 mm, 17.4900 mm): Footprint R3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Supercar'
+    Local override; warning
+    @(17.0000 mm, 17.4900 mm): Footprint R9
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Supercar'
+    Local override; warning
+    @(8.0000 mm, 20.0300 mm): Footprint R4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Supercar'
+    Local override; warning
+    @(17.0000 mm, 20.0300 mm): Footprint R10
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Supercar'
+    Local override; warning
+    @(8.0000 mm, 22.5700 mm): Footprint R5
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Supercar'
+    Local override; warning
+    @(17.0000 mm, 22.5700 mm): Footprint R11
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Supercar'
+    Local override; warning
+    @(8.0000 mm, 25.1100 mm): Footprint R6
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Supercar'
+    Local override; warning
+    @(17.0000 mm, 25.1100 mm): Footprint R12
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Supercar'
+    Local override; warning
+    @(8.0000 mm, 7.6000 mm): Footprint C1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Supercar'
+    Local override; warning
+    @(11.0000 mm, 7.6000 mm): Footprint C2
+
+** Found 0 unconnected pads **
+
+** Found 3 Footprint errors **
+[net_conflict]: Pad missing net given by schematic (unconnected-(J2-Pad1))
+    Local override; warning
+    @(27.4300 mm, 7.3300 mm): PTH pad 1 [<no net>] of J2
+[net_conflict]: Pad missing net given by schematic (unconnected-(J2-Pad2))
+    Local override; warning
+    @(27.4300 mm, 9.8700 mm): PTH pad 2 [<no net>] of J2
+[net_conflict]: Pad missing net given by schematic (unconnected-(J2-Pad5))
+    Local override; warning
+    @(27.4300 mm, 17.4900 mm): PTH pad 5 [<no net>] of J2
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

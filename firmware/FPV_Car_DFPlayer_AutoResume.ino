@@ -6,11 +6,11 @@
  *   - Preferences-based persistent configuration (survives reflash/reboot)
  *   - ESP32 Task Watchdog (auto-resets on hang)
  *   - OTA updates (ArduinoOTA over Wi-Fi)
- *   - Battery voltage monitoring (ADC on GPIO 34 / ADC1_CH6)
+ *   - GPIO34 reserved for camera data. Battery telemetry unavailable.
  *   - Wi-Fi reconnection with exponential backoff
- *   - DFPlayer command ACK / response verification
+ *   - DFPlayer transmit only
  *   - Status LED heartbeat (onboard flash via GPIO 4 when not lighting)
- *   - Telemetry JSON on WebSocket (battery V, RSSI, uptime, temp)
+ *   - Telemetry JSON on WebSocket (RSSI, uptime, temp)
  *   - Bounds-checked packet parsing, defensive null handling
  *   - Failsafe: stop motors + silence audio on disconnect
  *
@@ -77,11 +77,9 @@ void saveConfig() {
 #define PIN_M1_FWD     14   // RZ7889 BI (Rear Motor Forward)
 #define PIN_M1_REV     15   // RZ7889 FI (Rear Motor Reverse)
 #define PIN_SERVO      13   // SG92R Steering Servo Signal
-#define PIN_HORN_TRIG  12   // AO3400 MOSFET -> DFPlayer IO_1 (Horn Backup)
-#define PIN_DF_TX      16   // HardwareSerial(2) TX -> 1k Resistor -> DFPlayer RX
+#define PIN_DF_TX      12   // HardwareSerial(2) TX -> 1k Resistor -> DFPlayer RX
 #define PIN_LIGHTS      4   // Front Headlights + Onboard Flash LED
 #define PIN_TAILLIGHT   2   // Rear Brake / Reverse Taillights
-#define PIN_BAT_ADC    34   // ADC1_CH6, battery voltage divider (VP/ADC1_CH6)
 
 // AI-Thinker OV2640 Camera Pinout
 #define PWDN_GPIO_NUM     32
@@ -114,7 +112,7 @@ AsyncWebServer server(80);
 AsyncWebSocket ws("/ws");
 httpd_handle_t stream_httpd = NULL;
 
-HardwareSerial dfSerial(2);                  // UART2 TX-only on GPIO 16
+HardwareSerial dfSerial(2);                  // UART2 TX-only on GPIO 12
 
 unsigned long lastPacketTime = 0;
 unsigned long lastTelemetryTime = 0;
@@ -138,7 +136,7 @@ const unsigned long WIFI_RECONNECT_BASE_MS = 1000;
 #define WDT_TIMEOUT_S 10
 
 // ==========================================
-// 4. DFPLAYER MINI BINARY UART DRIVER (with ACK check)
+// 4. DFPLAYER MINI BINARY UART DRIVER (TX only)
 // ==========================================
 void sendDFCommand(uint8_t cmd, uint8_t param1, uint8_t param2) {
   uint16_t checksum = -(0xFF + 0x06 + cmd + 0x00 + param1 + param2);
@@ -176,29 +174,7 @@ void dfResume() {
 // ==========================================
 // 5. BATTERY MONITORING
 // ==========================================
-// Voltage divider: 100k + 100k on 2S Li-ion (max 8.4V -> 4.2V at ADC, 1.1V ref)
-// ADC attenuation 11dB -> ~3.3V full scale on ESP32 ADC1
-#define ADC_ATTENUATION  ADC_11db
-#define ADC_WIDTH        ADC_WIDTH_BIT_12
-#define VREF_NOMINAL     1100      // mV, nominal ESP32 internal reference
-#define DIVIDER_RATIO    2.0       // (100k+100k)/100k
-#define ADC_SAMPLES      16
-
-float readBatteryVoltage() {
-  analogSetAttenuation(ADC_ATTENUATION);
-  analogReadResolution(12);
-  uint32_t sum = 0;
-  for (int i = 0; i < ADC_SAMPLES; i++) {
-    sum += analogRead(PIN_BAT_ADC);
-    delayMicroseconds(100);
-  }
-  float avg = (float)sum / ADC_SAMPLES;
-  float mv = avg * (VREF_NOMINAL / 4095.0) * DIVIDER_RATIO;
-  return mv / 1000.0; // volts
-}
-
-float batteryVoltage = 0.0f;
-bool batteryLow = false;
+// GPIO34 is Y8. No independent battery sensor is fitted.
 
 // ==========================================
 // 6. MOTOR & STEERING ACTUATORS
@@ -248,7 +224,7 @@ void setSteeringAngle(int angle) {
 // ==========================================
 void sendTelemetry() {
   StaticJsonDocument<256> doc;
-  doc["V"] = readBatteryVoltage();          // battery volts
+  doc["V"] = nullptr; // no battery sensor
   doc["RSSI"] = WiFi.RSSI();                // wifi signal
   doc["UPTIME"] = millis();                 // uptime ms
   doc["MOTOR_DEADZONE"] = config.motor_deadzone;
@@ -458,21 +434,18 @@ void setup() {
   loadConfig();
 
   // Safe Boot State for GPIOs
-  pinMode(PIN_HORN_TRIG, OUTPUT);
   pinMode(PIN_LIGHTS, OUTPUT);
   pinMode(PIN_TAILLIGHT, OUTPUT);
-  pinMode(PIN_BAT_ADC, INPUT);
-  digitalWrite(PIN_HORN_TRIG, LOW);
   digitalWrite(PIN_LIGHTS, LOW);
   digitalWrite(PIN_TAILLIGHT, HIGH);
 
-  // Initialize DFPlayer UART2 (RX = -1 unused, TX = GPIO 16)
+  // Initialize DFPlayer UART2 (RX = -1 unused, TX = GPIO 12)
   dfSerial.begin(9600, SERIAL_8N1, -1, PIN_DF_TX);
   delay(500); // Wait for DFPlayer Mini cold boot
   dfSetVolume(config.audio_volume);
 
   // Initialize Camera FIRST (Claims LEDC Timer 0 / Channel 0)
-  camera_config_t config_cam;
+  camera_config_t config_cam = {};
   config_cam.ledc_channel = LEDC_CHANNEL_0;
   config_cam.ledc_timer    = LEDC_TIMER_0;
   config_cam.pin_d0 = Y2_GPIO_NUM;    config_cam.pin_d1 = Y3_GPIO_NUM;
@@ -521,7 +494,12 @@ void setup() {
   Serial.println("OTA ready");
 
   // Initialize Task Watchdog
-  esp_task_wdt_init(WDT_TIMEOUT_S, true); // panic on timeout
+  esp_task_wdt_config_t watchdog = {};
+  watchdog.timeout_ms = WDT_TIMEOUT_S * 1000;
+  watchdog.trigger_panic = true;
+  if (esp_task_wdt_init(&watchdog) == ESP_ERR_INVALID_STATE) {
+    esp_task_wdt_reconfigure(&watchdog);
+  }
   esp_task_wdt_add(NULL); // add main loop task
 
   Serial.println("Setup complete. Ready.");
@@ -545,16 +523,11 @@ void loop() {
 
   // Battery monitoring (periodic)
   if (millis() - lastTelemetryTime >= TELEMETRY_INTERVAL_MS) {
-    batteryVoltage = readBatteryVoltage();
-    batteryLow = batteryVoltage < 6.5f; // 2S Li-ion cutoff ~6.0-6.5V
-    if (batteryLow) {
-      Serial.println("WARNING: Battery low!");
-    }
     lastTelemetryTime = millis();
     // Push telemetry to connected clients
     StaticJsonDocument<128> doc;
-    doc["V"] = batteryVoltage;
-    doc["LOW"] = batteryLow;
+    doc["V"] = nullptr;
+    doc["LOW"] = nullptr;
     char buf[128];
     size_t n = serializeJson(doc, buf);
     if (ws.count() > 0) ws.textAll(buf, n);

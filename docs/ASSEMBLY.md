@@ -1,5 +1,7 @@
 # Assembly Guide — Supercar ESP32-CAM FPV RC Car
 
+> **Build hold** — Do not fabricate or power the v2 PCB. Battery and signal copper overlap. See the [hardware review](../review/README.md). Treat the instructions below as historical.
+
 > Step-by-step build order. Follow in sequence — each step builds on the previous.
 > Estimated build time: 2–3 hours (excluding 3D print time).
 

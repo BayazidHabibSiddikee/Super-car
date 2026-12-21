@@ -1,5 +1,7 @@
 # Supercar — Commercial ESP32-CAM FPV RC Car
 
+> **Build hold** — Do not fabricate or power the v2 PCB. Battery and signal copper overlap. See the [hardware review](review/README.md). Treat the instructions below as historical.
+
 > Execution log: project scaffolded from `super car.pdf` (53-page engineering guide).
 > All content below is extracted from the PDF and organized as a buildable, version-tracked project.
 > No results — only execution artifacts.

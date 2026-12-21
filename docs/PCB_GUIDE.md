@@ -1,5 +1,7 @@
 # KiCad Carrier PCB Guide — 46 mm × 32 mm
 
+> **Build hold** — Do not fabricate or power the v2 PCB. Battery and signal copper overlap. See the [hardware review](../review/README.md). Treat the instructions below as historical.
+
 Source: `super car.pdf` KiCad schematic + layout sections. The carrier board plugs the ESP32-CAM on top and holds all SMD power/driver/audio parts underneath.
 
 > 🌐 **Interactive Guide**: Open [docs/pcb_interactive_guide.html](file:///home/bayazid/Documents/supercar/docs/pcb_interactive_guide.html) in your browser for an interactive 2.5D component placement viewer, mezzanine stacking 3D overlay, and multimeter bring-up simulator!

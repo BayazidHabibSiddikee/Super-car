@@ -1,5 +1,7 @@
 # ESP32-CAM → KiCarrier PCB Netlist
 
+> **Build hold** — Do not fabricate or power the v2 PCB. Battery and signal copper overlap. See the [hardware review](../review/README.md). Treat the instructions below as historical.
+
 Source: `super car.pdf` KiCad schematic section. AI-Thinker ESP32-CAM plugs into two 1×8 2.54 mm female headers on the top (F.Cu) of the carrier PCB.
 
 ## Header Pin Mapping
