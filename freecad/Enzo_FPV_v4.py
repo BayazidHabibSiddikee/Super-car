@@ -138,6 +138,8 @@ def build_body():
     shell = outer.cut(cav)
     # Cut the complete shell so the ribbon can pass through both surfaces.
     shell = shell.cut(box(-2.5, 2.5, 91, 96, 44, 56))
+    # Rear-facing USB-C charging access for the separate 2S charger board.
+    shell = shell.cut(box(-6.0, 6.0, -3.0, 6.0, 24.0, 29.0))
 
     # wheel arches: round holes in the side walls sized for the 34 mm wheels
     for sg in (-1, 1):
@@ -198,7 +200,7 @@ def build_body():
     # tail: LED bores + exhaust bores
     for sg in (-1, 1):
         shell = shell.cut(cyl(1.6, 6, sg * 28, -1, 19, (0, 1, 0)))
-        for xo in (9.0, 15.0):
+        for xo in (21.0, 27.0):
             shell = shell.cut(cyl(2.6, 5, sg * xo, -1, 12, (0, 1, 0)))
     # engine-cover louvers over the speaker
     for sy in (24.0, 29.0, 34.0, 39.0, 44.0):
@@ -222,7 +224,7 @@ def build_body():
 
     ex = None
     for sg in (-1, 1):
-        for xo in (9.0, 15.0):
+        for xo in (21.0, 27.0):
             t = cyl(2.4, 6, sg * xo, 3.0, 12, (0, -1, 0)).cut(cyl(1.6, 8, sg * xo, 4.0, 12, (0, -1, 0)))
             ex = t if ex is None else ex.fuse(t)
     add(g_body, "Exhaust_Tips", ex, (0.35, 0.35, 0.38))
@@ -365,22 +367,16 @@ def build_electronics_ref():
                       (0.0,130.5),(2.5,130.5)]
     for x,y in connector_pins:
         deck = deck.cut(cyl(0.85, DECK_Z1-DECK_Z0+0.2, x, y, DECK_Z0-0.1))
-    # Load the exact drilling coordinates emitted by the PCB generator.
-    sockets = {"J1": [], "J2": []}
-    with open(os.path.join(root,"review","carrier_v4.csv")) as f:
-        for row in csv.DictReader(f):
-            x = float(row["x_mm"]) - 16
-            y = 114 - float(row["y_mm"])
-            if row["ref"] in sockets:
-                sockets[row["ref"]].append((x,y))
-    for ref, pins in sockets.items():
-        assert len(pins) == 8 and len({x for x,y in pins}) == 1
-        x = pins[0][0]
-        ys = [y for x,y in pins]
-        add(g_elec, "Socket_"+ref, box(x-1.27,x+1.27,min(ys)-1.27,max(ys)+1.27,
+    # The carrier CSV was retired; use the connector positions on the delivered PCB.
+    for ref, x in (("J1", -11.43), ("J2", 11.43)):
+        add(g_elec, "Socket_"+ref, box(x-1.27,x+1.27,98.0,117.0,
             board_top,pcb_z+10.1))
     add(g_elec, "Electronics_Deck", deck, (0.1, 0.45, 0.25))
     add(g_elec, "Integrated_PCB_52x75", board, (0.05, 0.35, 0.15), 20)
+    # External rear daughterboard, shown edge-on (1.6 mm board thickness).
+    # Its USB-C edge meets the rear shell slot; protective housing/retainer is pending.
+    charger = box(-0.8,0.8,-33,-3,5,47)
+    add(g_elec, "USB_C_2S_Charger_PCB_42x30_Envelope", charger, (0.08,0.28,0.12), 20)
     add(g_elec, "ESP32CAM_Board_Ref", box(-13.5, 13.5, 70.75, 111.25, pcb_z+10.1, pcb_z+15.1), (0.1, 0.1, 0.1), 0)
     add(g_elec, "MH_M18_Ref", box(1, 23, 114.5, 128.5, DECK_Z1, 31), (0.5, 0.2, 0.2), 30)
     add(g_elec, "JQ6500_Ref", box(-24, 0, 114.5, 128.5, DECK_Z1, 31), (0.5, 0.2, 0.2), 30)
@@ -411,7 +407,11 @@ def build_camera_and_lamps():
 
 def sweep(results):
     import runpy
-    solve = runpy.run_path(os.path.join(root,"review","steering.py"))["solve"]
+    steering_path = os.path.join(root,"review","steering.py")
+    if not os.path.isfile(steering_path):
+        results["steering"] = {"status": "not evaluated: steering.py is not included in the order package"}
+        return
+    solve = runpy.run_path(steering_path)["solve"]
     results["steering"] = {}
     for angle in (-18,-12,-6,6,12,18):
         left,servo,travel = solve(angle)

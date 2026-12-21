@@ -1,0 +1,20 @@
+Ref,Val,Package,PosX,PosY,Rot,Side
+"C1","10uF 25V input bypass","C_0805_2012Metric",0.511811,-0.787402,0.000000,top
+"C2","100nF 25V VIN bypass","C_0603_1608Metric",0.669291,-0.826772,0.000000,top
+"C3","22uF 25V VSYS capacitor","C_0805_2012Metric",0.551181,-0.393701,0.000000,top
+"C4","22uF 25V VSYS capacitor","C_0805_2012Metric",0.708661,-0.393701,0.000000,top
+"C5","10uF 25V battery output bypass","C_0805_2012Metric",1.062992,-0.314961,0.000000,top
+"C6","100nF BST capacitor","C_0603_1608Metric",0.984252,-0.787402,0.000000,top
+"F1","Littelfuse 1206L300/12SLYR, 3A hold 12V PPTC","Fuse_1206_3216Metric",1.456693,-0.669291,0.000000,top
+"J1","USB-C 5V charging input","USB_C_Receptacle_GCT_USB4125-xx-x_6P_TopMnt_Horizontal",0.826772,-1.069882,0.000000,top
+"J2","Battery pack in (2S protected)","JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",0.236220,-0.196850,0.000000,top
+"J3","System battery pass-through","JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",1.417323,-0.196850,0.000000,top
+"J4","Pack thermistor (100k NTC B4100)","JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",0.157480,-0.944882,0.000000,top
+"L1","2.2uH boost inductor 6A","L_Wuerth_WE-PD-Typ-7345",1.181102,-0.590551,0.000000,top
+"R1","180k ISET (500mA)","R_0603_1608Metric",0.393701,-0.433071,0.000000,top
+"R2","120k charge timer (12h)","R_0603_1608Metric",0.551181,-0.590551,0.000000,top
+"R3","68k input UV setting","R_0603_1608Metric",0.393701,-0.629921,0.000000,top
+"R4","5.1k USB-C CC1 Rd","R_0603_1608Metric",1.141732,-0.905512,0.000000,top
+"R5","5.1k USB-C CC2 Rd","R_0603_1608Metric",1.299213,-0.905512,0.000000,top
+"R6","82k NTC bias resistor","R_0603_1608Metric",1.417323,-0.905512,0.000000,top
+"U1","IP2326 2S boost charger","QFN-24-1EP_4x4mm_P0.5mm_EP2.75x2.75mm",0.826772,-0.590551,0.000000,top
