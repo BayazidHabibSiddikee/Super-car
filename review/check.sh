@@ -22,6 +22,7 @@ if flatpak info org.freecad.FreeCAD >/dev/null 2>&1; then
         SUPERCAR_VARIANT="$variant" flatpak run --filesystem="$PWD" --command=FreeCADCmd org.freecad.FreeCAD -c 'exec(open("freecad/Enzo_FPV_v4.py").read())' || status=1
     done
     flatpak run --filesystem="$PWD" --command=FreeCADCmd org.freecad.FreeCAD -c 'exec(open("review/check_board_fit.py").read())' || status=1
+    flatpak run --filesystem="$PWD" --command=FreeCADCmd org.freecad.FreeCAD -c 'exec(open("review/check_single_axle.py").read())' || status=1
     python3 review/check_fit.py || status=1
 else
     echo 'FreeCAD is unavailable' >&2

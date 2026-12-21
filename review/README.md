@@ -119,8 +119,9 @@ The six sampled steering poses report no intersections. These results do not
 establish continuous-motion clearance, physical fit, camera view or function.
 The single-motor model uses the right motor to drive its wheel. It now has a
 2 mm fixed stub axle and chassis support for the free-spinning left wheel.
-The axle retention, wheel retainer, actual motor coupling and durability still
-need a physical design and test.
+The support includes a radial screw pilot and the outer end has a washer and
+E-clip groove. The fixing screw, chosen hardware, motor coupling and durability
+still need a physical test.
 
 The verification script returns a nonzero exit status when KiCad reports
 violations, a CAD calculation fails, or a model contains overlapping solids.
@@ -170,7 +171,17 @@ circuits needed for the complete car.
 
 The single-motor stub axle assumes a 2 mm metal rod, a 2.2 mm blind support
 bore and a 2.4 mm wheel bore. The nominal radial clearances are 0.1 mm at the
-support and 0.2 mm at the hub. The model has no axle fixing, washer or wheel
-retainer yet. The wheel runs directly on the rod with no modeled bearing.
+support and 0.2 mm at the hub. The model includes a radial screw pilot, washer and an envelope for a 1.5 mm
+groove E-clip. The axle groove is 1.5 mm diameter by 0.44 mm wide and the
+clip envelope is simplified. The wheel runs directly on the rod with no modeled
+bearing. Choose a screw and confirm the clip and groove dimensions with the
+actual supplier.
 Actual hardware, printed-hole accuracy, wear and motor shaft coupling must be
 checked before this can be treated as a buildable drivetrain.
+
+The groove study follows the nominal [DIN 6799 E-clip dimensions](https://eicac.co.uk/d1500-and-n1500-circlips/)
+for a 2 mm shaft and 1.5 mm groove. The modeled full ring is only an envelope,
+not a representation of the actual E-shaped part. The nominal wheel-to-washer
+gap is 0.1 mm and the washer-to-clip gap is 0.08 mm. The radial screw pilot
+is 1.6 mm diameter. Screw thread engagement, shaft damage, retaining strength,
+free rotation and printed tolerances are untested.

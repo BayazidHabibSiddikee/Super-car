@@ -254,6 +254,8 @@ def build_chassis():
         support = box(-29.0, -23.0, 45.0, 53.0, PLATE_Z1, 20.0)
         support = support.cut(cyl(1.1, 5.0, -29.1, AX_R, WZ, (1, 0, 0)))
         ch = ch.fuse(support)
+        # Pilot for a small screw pressing on the axle from above.
+        ch = ch.cut(cyl(0.8, 3.0, -27.0, AX_R, 18.0))
     br = box(-26.5, 26.5, 162, 172, 27.8, 30.3)
     # Lower the center of the bridge to clear the underside of the hood.
     br = br.cut(box(-23, 23, 167, 173, 29.4, 31))
@@ -307,9 +309,19 @@ def build_wheels():
 def build_drivetrain_ref():
     for sg, s in ((-1, "L"), (1, "R")):
         if suffix == "single" and s == "L":
-            # Axle is a separate 2 mm rod. Retention is still to be selected.
+            # 2 mm rod with a 1.5 mm diameter E-clip groove.
             axle = cyl(1.0, 20.0, -26.0, AX_R, WZ, (-1, 0, 0))
+            groove = cyl(1.1, 0.44, -45.01, AX_R, WZ, (-1, 0, 0)).cut(
+                cyl(0.75, 0.44, -45.01, AX_R, WZ, (-1, 0, 0)))
+            axle = axle.cut(groove)
             add(g_drive, "Rear_Left_Axle_Ref", axle, (0.6, 0.6, 0.65))
+            washer = cyl(2.5, 0.35, -44.6, AX_R, WZ, (-1, 0, 0)).cut(
+                cyl(1.1, 0.35, -44.6, AX_R, WZ, (-1, 0, 0)))
+            add(g_drive, "Rear_Left_Washer_Ref", washer, (0.7, 0.7, 0.7))
+            # Ring envelope represents a fitted clip, not its exact E profile.
+            clip = cyl(1.95, 0.4, -45.03, AX_R, WZ, (-1, 0, 0)).cut(
+                cyl(0.75, 0.4, -45.03, AX_R, WZ, (-1, 0, 0)))
+            add(g_drive, "Rear_Left_EClip_Envelope", clip, (0.4, 0.4, 0.4))
             continue
         xa, xb = sorted((sg * 1.5, sg * 26.5))
         m = box(xa, xb, AX_R - 6.075, AX_R + 6.075, WZ - 5.075, WZ + 5.075)
