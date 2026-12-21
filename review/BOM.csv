@@ -1,0 +1,28 @@
+References,Description,Candidate MPN / procurement spec,Qty,Assembly notes
+U21,"DRV8833 dual H-bridge, PWP/TSSOP-16 exposed pad",DRV8833PWPR,1,"Active candidate; confirm lifecycle and exact package/order code"
+U41,"TPS563211 synchronous buck regulator, SOT-583-8",TPS563211DRLR,1,"Confirm current availability and approved alternate before PCBA"
+L41,"4.7 uH shielded power inductor, WE-LHMI 7050",74437349047,1,"Wurth; cross-check package drawing against footprint before fabrication"
+R21;R22,"0.2 ohm, 1%, 1 W, 2512 current sense",WSL2512R2000FEA,2,"Each channel approximately 1 A trip; verify thermal performance"
+C21;C24,"10 uF, 25 V, X5R, 0805 ceramic",GRM21BR61E106KA73L,2,Murata
+C22,"2.2 uF, 16 V, X5R, 0805 ceramic",GRM21BR61C225KA88L,1,Murata
+C23,"10 nF, 25 V, X7R, 0603 ceramic",GRM188R71E103KA01D,1,Murata
+C41,"22 uF, 25 V, X5R, 0805 ceramic",GRM21BR61E226ME44L,1,Murata
+C42;C44,"22 uF, 16 V, X5R, 0805 ceramic",GRM21BR61C226ME44L,2,"Murata; confirm effective capacitance at bias"
+C43;C45,"100 nF, 50 V, X7R, 0603 ceramic",885012206095,2,Wurth
+C1,"100 nF, 25 V or higher, X7R, 0805 ceramic",Generic-compliant-0805,1,"Choose an active part with suitable voltage derating"
+C2,"10 uF, 10 V or higher, X5R, 0805 ceramic",Generic-compliant-0805,1,"Choose an active part; confirm net and derating"
+R1,"1 kOhm, 1%, 0805 resistor",RC0805FR-071KL,1,"Yageo candidate"
+R2,"330 Ohm, 1%, 0805 resistor",RC0805FR-07330RL,1,"Yageo candidate"
+R3;R4;R5;R6,"100 Ohm, 1%, 0805 resistor",RC0805FR-07100RL,4,"Yageo candidate"
+R7;R8;R9;R10;R11;R12,"4.7 kOhm, 1%, 0805 resistor",RC0805FR-074K7L,6,"Yageo candidate"
+R23,"10 kOhm, 1%, 0603 resistor",RC0603FR-0710KL,1,"Yageo candidate"
+R41,"73.2 kOhm, 1%, 0603 resistor",RC0603FR-0773K2L,1,"Yageo candidate; regulator feedback marked provisional"
+R42,"10 kOhm, 1%, 0603 resistor",RC0603FR-0710KL,1,"Yageo candidate; regulator feedback marked provisional"
+R43;R44,"100 kOhm, 1%, 0603 resistor",RC0603FR-07100KL,2,"Yageo candidate; EN divider marked provisional"
+J1;J2,"1x8, 2.54 mm, THT female socket header",61300811821,2,"Wurth; ESP32-CAM plugs into these; verify pinout and orientation"
+J21;J22;J41,"JST XH 2-position vertical THT PCB header",B2B-XH-A,3,"JST header; mating cable housing/crimps separate; J22 DNP for single motor"
+J3;J4,"Solder-wire connection pads, PCB copper",No-purchase,2,"J3 motor output pads; J4 auxiliary pads"
+H1;H2;H3;H4,M2 mounting holes,No-purchase,4,"Select screws/spacers after checking printed stack"
+External,"N20 gearmotors matching selected voltage and measured stall current",User-selected,"1 or 2","Not included; N20 label does not define electrical or mechanical dimensions"
+External,"Protected 2S Li-ion pack, BMS and matching charger",User-selected,1-set,"Not included; 8.4 V fully charged; verify polarity and pack dimensions"
+External,"ESP32-CAM module and OV2640 camera",User-selected,1,"Not included; confirm module pinout and flex cable orientation"

@@ -53,3 +53,21 @@ __pycache__/
 *.FCBak
 *.dsn
 *.ses
+
+# Deliberate order-review deliverables (these are user-facing source files)
+!review/Enzo_*.FCStd
+!review/complete_study.kicad_sch
+!review/complete_study.kicad_pcb
+!review/complete_study.kicad_pro
+!review/complete_study.drc
+!review/complete_study.erc
+!review/complete_study_*.step
+!review/BOM.csv
+!review/README.md
+!review/fp-lib-table
+!review/sym-lib-table
+!review/fabrication/
+!review/fabrication/**
+!review/supercar_generic_order_package.zip
+!kicad/integration_sources/
+!kicad/integration_sources/**

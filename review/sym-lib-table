@@ -1,0 +1,5 @@
+(sym_lib_table
+  (lib (name "Supercar") (type "KiCad") (uri "${KIPRJMOD}/../kicad/libraries/Supercar.kicad_sym") (options "") (descr "Supercar custom symbols"))
+  (lib (name "Powertrain") (type "KiCad") (uri "${KIPRJMOD}/../kicad/libraries/Powertrain.kicad_sym") (options "") (descr "Motor driver symbols"))
+  (lib (name "PowerSupply") (type "KiCad") (uri "${KIPRJMOD}/../kicad/libraries/PowerSupply.kicad_sym") (options "") (descr "Power supply symbols"))
+)

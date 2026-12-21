@@ -1,0 +1,3 @@
+(fp_lib_table
+  (lib (name "Supercar") (type "KiCad") (uri "${KIPRJMOD}/../kicad/libraries/Supercar.pretty") (options "") (descr "Supercar custom footprints"))
+)

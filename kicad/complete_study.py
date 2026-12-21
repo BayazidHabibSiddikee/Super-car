@@ -6,6 +6,7 @@ from uuid import uuid5, NAMESPACE_URL
 
 root = Path(__file__).resolve().parents[1]
 out = root/'review'
+sources = root/'kicad'/'integration_sources'
 
 
 def children(text):
@@ -77,7 +78,7 @@ def reference(node):
     return match.group(1) if match else None
 
 
-sources = [source(out/'carrier_v4.kicad_sch'), source(out/'motor_stage.kicad_sch'), source(out/'power_stage.kicad_sch')]
+sources = [source(sources/'carrier_v4.kicad_sch'), source(sources/'motor_stage.kicad_sch'), source(sources/'power_stage.kicad_sch')]
 sheet = next(n for n in sources[0] if field(n)=='uuid').split()[1].rstrip(')')
 libraries, objects = [], []
 for index, nodes in enumerate(sources):
@@ -93,6 +94,17 @@ for index, nodes in enumerate(sources):
         if kind == 'symbol' and index == 1 and reference(node) in {'J3','J4','J5'}:
             continue
         if kind == 'symbol' and index == 2 and reference(node) in {'J2','J3'}:
+            continue
+        # Drop dangling labels that belonged only to removed connector symbols.
+        if kind == 'global_label' and index == 1 and any(
+                f'(at {x} {y} ' in node for x,y in (
+                    ('195.58','111.76'),('205.74','111.76'),
+                    ('256.54','50.8'),('266.7','50.8'),
+                    ('256.54','66.04'),('266.7','66.04'))):
+            continue
+        if kind == 'global_label' and index == 2 and any(
+                f'(at {x} {y} ' in node for x,y in (
+                    ('256.54','60.96'),('266.7','60.96'))):
             continue
         if index == 0 and kind == 'no_connect' and '(at 99.06 30.48)' in node:
             pinid = str(uuid5(NAMESPACE_URL, 'supercar-complete-3v3'))
