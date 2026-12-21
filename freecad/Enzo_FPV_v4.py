@@ -188,13 +188,15 @@ def build_body():
         bucket = place(bucket)
         gp = rot.multVec(V(0, 6, -4.2)) + V(cx, 184.0, 35.0)
         bucket = bucket.cut(cyl(2.6, 18, cx, gp.y - 8, gp.z, (0, 1, 0)))
+        # Open the shell for the nominal housing envelope.
+        shell = shell.cut(bucket)
         add(g_glass, "Headlight_Bucket_" + tag, bucket, (0.1, 0.1, 0.12))
 
     # tail: LED bores + exhaust bores
     for sg in (-1, 1):
         shell = shell.cut(cyl(1.6, 6, sg * 28, -1, 19, (0, 1, 0)))
         for xo in (9.0, 15.0):
-            shell = shell.cut(cyl(1.6, 5, sg * xo, -1, 12, (0, 1, 0)))
+            shell = shell.cut(cyl(2.6, 5, sg * xo, -1, 12, (0, 1, 0)))
     # engine-cover louvers over the speaker
     for sy in (24.0, 29.0, 34.0, 39.0, 44.0):
         shell = shell.cut(box(-14, 14, sy, sy + 2.6, 30, 60))
@@ -237,6 +239,8 @@ def build_chassis():
         xa, xb = sorted((sg * 16.0, sg * 19.0))
         ch = ch.fuse(box(xa, xb, 162, 172, PLATE_Z1, 27.8))
     br = box(-26.5, 26.5, 162, 172, 27.8, 30.3)
+    # Lower the center of the bridge to clear the underside of the hood.
+    br = br.cut(box(-23, 23, 167, 173, 29.4, 31))
     for sg in (-1, 1):
         br = br.cut(cyl(1.1, 5, sg * KP_X, KP_Y, 27.0))
     ch = ch.fuse(br)
@@ -304,11 +308,11 @@ def build_electronics_ref():
     for sx in (-23, 23):
         for sy in (66, 133):
             deck = deck.cut(cyl(1.2, 4, sx, sy, DECK_Z0-1))
-    pcb_z = DECK_Z1 + 3
+    pcb_z = DECK_Z1 + 1.5
     board = box(-16, 16, 68, 114, pcb_z, pcb_z+1.6)
     for sx in (-13.5, 13.5):
         for sy in (70.5, 111.5):
-            deck = deck.fuse(cyl(2.3, 3, sx, sy, DECK_Z1))
+            deck = deck.fuse(cyl(2.3, 1.5, sx, sy, DECK_Z1))
             deck = deck.cut(cyl(0.85, 5, sx, sy, pcb_z-4))
             board = board.cut(cyl(1.1, 4, sx, sy, pcb_z-1))
     # Load the exact drilling coordinates emitted by the PCB generator.

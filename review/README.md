@@ -18,7 +18,7 @@ The v4 macro uses the v3 dual-motor chassis as a starting assumption.
 The board spans x = ±16 and y = 68–114 mm. Map PCB (x,y) to vehicle
 (x − 16, 114 − y). Four Ø2.2 mm holes at 27 × 41 mm centers sit on
 Ø4.6 mm bosses. The nominal battery gap is 0.6 mm and the under-board
-gap is 3 mm. Verify battery wrap, lead protrusion, screw lengths, socket
+gap is 1.5 mm. Verify battery wrap, lead protrusion, screw lengths, socket
 height, module overhang, antenna position and cable routing on real parts.
 The 1.7 mm pilot holes assume thread-forming screws and require a test print.
 The board outline represents a bare board. No allowance has been validated
@@ -109,9 +109,12 @@ modelled. Camera and ribbon measurements are assumptions. The housing is a
 separate part and its mounting method remains to be designed.
 
 The latest FreeCAD boolean checks are in `fit_single.json` and `fit_dual.json`.
-Neither reports a camera intersection. Each reports eight other overlaps,
-including the ESP32-CAM placeholder against the body, The headlight housings were moved 5 mm toward the center, and the six sampled
-steering poses now report no intersections. These results do not establish
-continuous-motion clearance, physical fit, camera view or function.
+Neither reports a camera intersection. Each reports three remaining overlaps
+where the rocker panels and rear wing meet the body. Those separate parts need
+an attachment design. The ESP32-CAM placeholder, chassis, lamp housings and
+exhaust no longer overlap the shell in the nominal geometry. The PCB stand-offs
+are 1.5 mm high. Check solder protrusions and fasteners before assembly.
+The six sampled steering poses report no intersections. These results do not
+establish continuous-motion clearance, physical fit, camera view or function.
 The single-motor model removes one motor placeholder and still needs a complete
 single-motor axle and drive design.

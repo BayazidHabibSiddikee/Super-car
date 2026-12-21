@@ -15,31 +15,6 @@
       "Rear_Racing_Wing",
       "Body_Shell",
       92.90559
-    ],
-    [
-      "Headlight_Bucket_R",
-      "Body_Shell",
-      72.20207
-    ],
-    [
-      "Headlight_Bucket_L",
-      "Body_Shell",
-      72.20207
-    ],
-    [
-      "Body_Shell",
-      "Exhaust_Tips",
-      96.50973
-    ],
-    [
-      "Body_Shell",
-      "Chassis",
-      65.856
-    ],
-    [
-      "Body_Shell",
-      "ESP32CAM_Board_Ref",
-      35.10133
     ]
   ],
   "failed": [],
