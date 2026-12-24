@@ -1,17 +1,6 @@
 {
   "invalid": [],
-  "intersections": [
-    [
-      "Integrated_PCB_52x75",
-      "MH_M18_Ref",
-      472.61933
-    ],
-    [
-      "Integrated_PCB_52x75",
-      "JQ6500_Ref",
-      517.83539
-    ]
-  ],
+  "intersections": [],
   "failed": [],
   "solids": {
     "Windshield_Glass": 1,
@@ -48,13 +37,11 @@
     "IP2326_QFN24_Envelope": 1,
     "Boost_Inductor_7345_Envelope": 1,
     "ESP32CAM_Board_Ref": 1,
-    "MH_M18_Ref": 1,
-    "JQ6500_Ref": 1,
     "OV2640_Camera_Ref": 1,
     "Camera_Roof_Pod": 1,
     "Camera_FFC_Ribbon_Ref": 1,
-    "Speaker_Box_36mm": 1,
-    "Speaker_36mm_Ref": 1,
+    "Speaker_Box_36mm_Concept": 1,
+    "Speaker_36mm_Concept": 1,
     "Tail_Lens_R": 1,
     "Tail_Lens_L": 1
   },

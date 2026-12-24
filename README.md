@@ -10,7 +10,7 @@ A small RC car design study connecting a printed chassis, custom KiCad electroni
 - [Dual-motor FreeCAD model](review/Enzo_dual_motor.FCStd)
 - [Single-motor FreeCAD model](review/Enzo_single_motor.FCStd)
 
-**Order hold:** do not fabricate or power the old 46 × 32 mm v2 PCB. For the current main board and 2S charger, do not place a powered or production order until the fit and electrical review gates in the checklist are closed. The saved KiCad checks are clean, but the FreeCAD fit report still shows overlaps between the main PCB and the audio-module placeholders.
+**Order hold:** do not fabricate or power the old 46 × 32 mm v2 PCB. For the current main board and 2S charger, do not place a powered or production order until the fit and electrical review gates in the checklist are closed. The saved KiCad checks are clean. The optional MH-M18/JQ6500 audio modules are not part of the current board/BOM and have been removed from the order assembly; the fit report must still be paired with physical dry-fit checks.
 
 ## Current design
 

@@ -71,7 +71,7 @@ g_steer = doc.addObject("App::Part", "04_Steering")
 g_wheel = doc.addObject("App::Part", "05_Wheels_34mm")
 g_drive = doc.addObject("App::Part", "06_Drivetrain_Ref")
 g_elec  = doc.addObject("App::Part", "07_Electronics_Ref")
-g_audio = doc.addObject("App::Part", "08_Audio")
+g_audio = doc.addObject("App::Part", "08_Audio_Enclosure_Concept")
 
 # ---------------------------------------------------------------- body
 def make_body(ins):
@@ -388,8 +388,6 @@ def build_electronics_ref():
     add(g_elec, "IP2326_QFN24_Envelope", box(-2,2,16,20,10.6,11.8), (0.15,0.15,0.18), 0)
     add(g_elec, "Boost_Inductor_7345_Envelope", box(5.35,12.65,14.35,21.65,10.6,16.6), (0.18,0.18,0.2), 0)
     add(g_elec, "ESP32CAM_Board_Ref", box(-13.5, 13.5, 70.75, 111.25, pcb_z+8.5, pcb_z+13.5), (0.1, 0.1, 0.1), 0)
-    add(g_elec, "MH_M18_Ref", box(1, 23, 114.5, 128.5, DECK_Z1, 31), (0.5, 0.2, 0.2), 30)
-    add(g_elec, "JQ6500_Ref", box(-24, 0, 114.5, 128.5, DECK_Z1, 31), (0.5, 0.2, 0.2), 30)
     # Forward-facing camera board sits inside a protective pod on top of the roof.
     cam = box(-4.25,4.25,91,99,52.0,60.0).fuse(cyl(3.2,2.0,0,99,56.0,(0,1,0)))
     add(g_elec, "OV2640_Camera_Ref", cam, (0.1, 0.1, 0.1))
@@ -400,13 +398,15 @@ def build_electronics_ref():
     ribbon = box(-1.8,1.8,92,95,46.5,52)
     add(g_elec,"Camera_FFC_Ribbon_Ref",ribbon,(0.85,0.72,0.35))
 
+# The optional MH-M18/JQ6500 module stack is not in the current KiCad BOM.
+# Keep only the non-colliding speaker/enclosure concept in this CAD assembly.
 def build_audio():
     enc = box(-22, 22, 19, 61, 23.6, 32.6)
-    enc = enc.cut(box(-20, 20, 21, 59, 25.6, 30.6))          # interior 40 x 38 x 5
-    enc = enc.cut(cyl(16.0, 4, 0, 40, 30.0))                  # sound hole in the 2 mm lid
-    add(g_audio, "Speaker_Box_36mm", enc, (0.2, 0.22, 0.25))
+    enc = enc.cut(box(-20, 20, 21, 59, 25.6, 30.6))
+    enc = enc.cut(cyl(16.0, 4, 0, 40, 30.0))
+    add(g_audio, "Speaker_Box_36mm_Concept", enc, (0.2, 0.22, 0.25))
     spk = cyl(18.1, 4.6, 0, 40, 25.7)
-    add(g_audio, "Speaker_36mm_Ref", spk, (0.6, 0.6, 0.6), 30)
+    add(g_audio, "Speaker_36mm_Concept", spk, (0.6, 0.6, 0.6), 30)
 
 # ---------------------------------------------------------------- camera window, tail lamps
 def build_camera_and_lamps():
