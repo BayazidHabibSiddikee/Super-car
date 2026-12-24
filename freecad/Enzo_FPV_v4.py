@@ -140,6 +140,8 @@ def build_body():
     shell = shell.cut(box(-2.5, 2.5, 91, 96, 44, 56))
     # Rear-facing USB-C charging access for the separate 2S charger board.
     shell = shell.cut(box(-6.0, 6.0, -2.0, 8.0, 10.0, 15.0))
+    # Audio-module leads pass through the hidden roof under the serviceable wing pod.
+    shell = shell.cut(box(-2.5, 2.5, 6.0, 22.0, 25.0, 43.0))
 
     # wheel arches: round holes in the side walls sized for the 34 mm wheels
     for sg in (-1, 1):
@@ -167,11 +169,26 @@ def build_body():
 
     # Front and rear wraparound bumpers with rounded outer corners.
     # Raised touring-car rear wing with two pedestals and aerodynamic end plates.
-    wing = box(-39,39,5,22,42,45)
+    # Hollow raised racing-wing pod carries the two audio boards in a service bay.
+    # Base is open upward; the separate cap is removable after four M2 screws.
+    wing = box(-36.5,36.5,3,25,39,44.5)
+    wing = wing.cut(box(-26,26,4,24,40,44.6))
+    for sx in (-31,31):
+        for sy in (6,22):
+            boss = cyl(2.5,4.5,sx,sy,40,(0,0,1))
+            wing = wing.fuse(boss)
+            wing = wing.cut(cyl(0.8,5,sx,sy,40,(0,0,1)))
     for sg in (-1,1):
         wing = wing.fuse(box(sg*34-2,sg*34+2,10,15,31,42))
         wing = wing.fuse(box(sg*39-1.5,sg*39+1.5,4,23,38,46))
+    wing = wing.cut(box(-1.5,1.5,6,22,38.9,40.1))
     add(g_body,"Rear_Racing_Wing",wing,(0.10,0.12,0.15))
+    cap = box(-37,37,2.5,25.5,44.5,52)
+    cap = cap.cut(box(-26,26,3.5,24.5,44.5,50.5))
+    for sx in (-31,31):
+        for sy in (6,22):
+            cap = cap.cut(cyl(1.1,8,sx,sy,44.5,(0,0,1)))
+    add(g_body,"Rear_Audio_Wing_Service_Cap",cap,(0.12,0.15,0.19))
 
     # headlights: pocket + rebate + 0.5 mm lens flush with the 32.7 deg fender slope, 5 mm LED bore pointing +Y
     phi = math.degrees(math.atan2(9.0, 14.0))
@@ -388,6 +405,9 @@ def build_electronics_ref():
     add(g_elec, "IP2326_QFN24_Envelope", box(-2,2,16,20,10.6,11.8), (0.15,0.15,0.18), 0)
     add(g_elec, "Boost_Inductor_7345_Envelope", box(5.35,12.65,14.35,21.65,10.6,16.6), (0.18,0.18,0.2), 0)
     add(g_elec, "ESP32CAM_Board_Ref", box(-13.5, 13.5, 70.75, 111.25, pcb_z+8.5, pcb_z+13.5), (0.1, 0.1, 0.1), 0)
+    # Common board envelopes sit in the removable rear-wing pod, not over the main PCB.
+    add(g_elec, "MH_M18_Ref", box(-25,-2,5,21,40,45), (0.5,0.2,0.2), 0)
+    add(g_elec, "JQ6500_16P_Ref", box(2,24,5,23,40,48), (0.5,0.2,0.2), 0)
     # Forward-facing camera board sits inside a protective pod on top of the roof.
     cam = box(-4.25,4.25,91,99,52.0,60.0).fuse(cyl(3.2,2.0,0,99,56.0,(0,1,0)))
     add(g_elec, "OV2640_Camera_Ref", cam, (0.1, 0.1, 0.1))
@@ -398,8 +418,8 @@ def build_electronics_ref():
     ribbon = box(-1.8,1.8,92,95,46.5,52)
     add(g_elec,"Camera_FFC_Ribbon_Ref",ribbon,(0.85,0.72,0.35))
 
-# The optional MH-M18/JQ6500 module stack is not in the current KiCad BOM.
-# Keep only the non-colliding speaker/enclosure concept in this CAD assembly.
+# The audio modules are modeled in the rear-wing service pod; this group holds
+# the separate speaker/enclosure concept pending electrical integration.
 def build_audio():
     enc = box(-22, 22, 19, 61, 23.6, 32.6)
     enc = enc.cut(box(-20, 20, 21, 59, 25.6, 30.6))

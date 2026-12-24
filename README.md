@@ -10,7 +10,7 @@ A small RC car design study connecting a printed chassis, custom KiCad electroni
 - [Dual-motor FreeCAD model](review/Enzo_dual_motor.FCStd)
 - [Single-motor FreeCAD model](review/Enzo_single_motor.FCStd)
 
-**Order hold:** do not fabricate or power the old 46 × 32 mm v2 PCB. For the current main board and 2S charger, do not place a powered or production order until the fit and electrical review gates in the checklist are closed. The saved KiCad checks are clean. The optional MH-M18/JQ6500 audio modules are not part of the current board/BOM and have been removed from the order assembly; the fit report must still be paired with physical dry-fit checks.
+**Order hold:** do not fabricate or power the old 46 × 32 mm v2 PCB. For the current main board and 2S charger, do not place a powered or production order until the fit and electrical review gates in the checklist are closed. The FreeCAD design now puts the MH-M18 and JQ6500 modules in a removable rear-wing pod, clear of the main PCB. They remain external modules, not parts on the current KiCad board; verify the exact variants and design their wiring before any powered build. Physical dry-fit and electrical review are still required.
 
 ## Current design
 
@@ -19,6 +19,7 @@ A small RC car design study connecting a printed chassis, custom KiCad electroni
 - Charger board is modeled in the rear lower cavity with USB-C facing the rear. It is set for 500 mA charging and expects a separate 100 kΩ B4100 pack thermistor.
 - Battery is a protected and balanced two-cell 18650 2S pack. The main PCB is not a BMS.
 - Dual-motor and single-motor FreeCAD variants are both retained.
+- MH-M18 and JQ6500 audio-module envelopes are in a removable rear-wing pod; the electrical interface remains a separate review item.
 
 ## Source layout
 

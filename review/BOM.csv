@@ -34,3 +34,6 @@ J2_CHG;J3_CHG;J4_NTC,2.5mm JST-XH 2-pin vertical,B2B-XH-A,3,"Battery input, fuse
 NTC,100k B4100 thermistor probe,Generic-compatible,1,"Attach thermally to pack; verify polarity and operating range"
 R_CHG,Charge set resistors and USB-C Rd,180k / 120k / 68k / 5.1k / 82k 0603,6,"ISET=500mA; verify values against current IP2326 datasheet and final schematic"
 C_CHG,Charger capacitors,0805/0603 25V ceramic per schematic,6,"Use listed schematic values; confirm effective capacitance under bias"
+External,"MH-M18 Bluetooth audio receiver module",Generic MH-M18 module,1,"External module in the removable rear-wing pod; common PCB outline 23 x 16 mm. Confirm purchased revision, height and pin layout. Not populated by the current KiCad PCBA."
+External,"JQ6500-16P MP3/audio module",Generic JQ6500-16P module,1,"External module in the removable rear-wing pod; common PCB outline 22 x 18 mm. Confirm exact variant, component height and pin layout. Not populated by the current KiCad PCBA."
+External,"36 mm speaker driver",User-selected impedance and power,1,"Speaker/enclosure remains a CAD concept; choose a driver and amplifier after deciding how JQ6500 and MH-M18 outputs are selected or mixed. Do not tie audio outputs together. Not populated on the current KiCad PCBA."
