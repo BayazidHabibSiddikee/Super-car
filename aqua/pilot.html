@@ -1,0 +1,48 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aqua V5 · Mission simulator</title>
+<style>
+body{background:#091920;color:#eef7ef;margin:6vh auto;padding:0 4vw;max-width:820px;font:16px system-ui}
+small{letter-spacing:.14em;color:#64e4ce}h1{font-size:clamp(28px,5vw,48px);margin:10px 0}
+button,input{padding:12px;border:0;border-radius:8px;background:#22434a;color:white;font:inherit;max-width:80%;margin:3px}
+button{cursor:pointer}#go{background:#65e4c7;color:#082621}#stop{background:#ff8875;color:#201111}
+#grid{display:grid;grid-template-columns:repeat(22,1fr);gap:2px;margin:18px 0}
+#grid button{border-radius:12%;margin:0;padding:0;aspect-ratio:1;max-width:100%;background:#16343f}
+p{color:#b4cdd2;line-height:1.6}output{display:block;margin:14px 0;color:#ffe298}
+</style>
+<small>AQUA V5 / SIMULATION ONLY</small><h1>Route planner</h1>
+<input id="key" type="password" placeholder="Operator token" autocomplete="off"><button id="go">Connect</button>
+<output id="status">Disconnected</output>
+<div id="grid"></div>
+<button id="mode">Tap to set destination</button><button id="stop">Stop</button>
+<p>Mint marks the rover, yellow the destination and blue the planned route. Tap the mode button to add or remove grey obstacles. The planner recalculates on every step.</p>
+<script>
+const $=id=>document.getElementById(id);
+let edit=false, timer, queue=Promise.resolve(), online=false;
+$('mode').onclick=()=>{edit=!edit;$('mode').textContent=edit?'Tap to edit obstacles':'Tap to set destination'};
+function send(op,point){
+ queue=queue.then(async()=>{
+   if(op!=='read'&&!online)return;
+   const response=await fetch('/pilot',{method:'POST',headers:{Authorization:'Bearer '+$('key').value,'Content-Type':'application/json'},body:JSON.stringify({op,point}),signal:AbortSignal.timeout(3000)});
+   if(response.status===400){$('status').textContent='Choose another cell';return}
+   if(!response.ok)throw Error('Check operator token');
+   const d=await response.json();
+   online=true;
+   $('status').textContent=d.status+' · '+d.path.length+' steps remaining';
+   const cells=$('grid').children;
+   for(const c of cells)c.style.background='';
+   function paint([x,y],color){cells[y*22+x].style.background=color}
+   d.blocks.forEach(p=>paint(p,'#738792'));
+   d.path.forEach(p=>paint(p,'#298bcc'));
+   if(d.goal)paint(d.goal,'#f5ca50');
+   paint(d.position,'#65e4c7');
+   clearTimeout(timer);
+   if(d.path.length)timer=setTimeout(()=>send('tick'),500);
+ }).catch(e=>{online=false;clearTimeout(timer);$('status').textContent='Disconnected · '+e.message});
+}
+for(let i=0;i<286;i++){
+ const b=document.createElement('button'),p=[i%22,Math.floor(i/22)];
+ b.ariaLabel='Cell '+p;b.onclick=()=>send(edit?'block':'goal',p);$('grid').append(b)
+}
+$('go').onclick=()=>send('read');
+$('stop').onclick=()=>{clearTimeout(timer);send('stop')};
+</script>
