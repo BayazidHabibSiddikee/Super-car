@@ -1,4 +1,8 @@
-# Super-car FPV mechatronics prototype
+# Supercar V2 · Road edition
+
+This branch preserves the original road hardware and software study. V2 identifies the vehicle edition. Use the current review package only for evaluation. The historical v2 PCB is unsafe and excluded. No sales or production release has been qualified.
+
+## Super-car FPV mechatronics prototype
 
 A small RC car design study connecting a printed chassis, custom KiCad electronics, an ESP32-CAM, battery charging, steering and motor control. The project is a prototype design package; a physical car has not been built or validated.
 
