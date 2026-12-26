@@ -1,3 +1,9 @@
+# Aqua V5 · Prototype B
+
+[Current FreeCAD assembly, printable wheels, steering and fit checks](aqua/prototype-b/README.md)
+
+The latest vehicle uses fixed rear paddles and conventional front steering for uninterrupted drive. Water performance still needs testing. The older roller design is archived below.
+
 # Aqua V5 · Prototype A
 
 [FreeCAD assemblies, independent motor PCB, test results and build notes](aqua/design/README.md)
