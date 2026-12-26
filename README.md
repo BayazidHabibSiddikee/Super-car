@@ -1,3 +1,7 @@
+# Supercar V4 · GPS road prototype
+
+Install TinyGPSPlus and use a 9600 baud NMEA receiver with 3.3 V logic. Proposed wiring uses receiver TX to ESP32-CAM U0R (GPIO3) and common ground. Confirm the board routing and receiver supply first. Disconnect receiver TX for flashing and isolate the programmer TX during operation. Logs now use 9600 baud. The controller displays recent coordinates over local Wi-Fi. Tapping them shares that position with OpenStreetMap and needs internet. No tracking history is stored. A fix expires after three seconds of receiver age plus transport latency. This is a wiring proposal with no revised PCB or bench validation.
+
 # Super-car FPV mechatronics prototype
 
 A small RC car design study connecting a printed chassis, custom KiCad electronics, an ESP32-CAM, battery charging, steering and motor control. The project is a prototype design package; a physical car has not been built or validated.
