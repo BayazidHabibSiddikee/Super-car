@@ -284,7 +284,21 @@ function updateBtnState() {
 }
 
 // ---- Telemetry update from WS ----
+let fixExpiry;
+function displayPosition(d) {
+  const el = document.getElementById('position');
+  clearTimeout(fixExpiry);
+  el.removeAttribute('href');
+  el.textContent = 'GPS · no recent fix';
+  if (d.fix !== true || !Number.isFinite(d.lat) || !Number.isFinite(d.lon) ||
+      Math.abs(d.lat)>90 || Math.abs(d.lon)>180 || !Number.isFinite(d.ageMs) ||
+      d.ageMs<0 || d.ageMs>=3000) return;
+  el.textContent = d.lat.toFixed(5)+' , '+d.lon.toFixed(5)+' ↗';
+  el.href = 'https://www.openstreetmap.org/?mlat='+d.lat+'&mlon='+d.lon+'#map=17/'+d.lat+'/'+d.lon;
+  fixExpiry = setTimeout(()=>displayPosition({}),3000-d.ageMs);
+}
 function applyTelemetry(d) {
+  if ('fix' in d) displayPosition(d);
   if (d.V !== undefined) setBattery(d.V, d.LOW === true);
   if (d.RSSI !== undefined) {
     lastRssi = d.RSSI;
@@ -462,5 +476,6 @@ fpvImg.addEventListener('load', () => {
 
 startVideo();
 </script>
+<a id="position" target="_blank" rel="noopener noreferrer" style="position:absolute;top:44px;left:8px;z-index:55;background:#101925;color:#72e7cf;padding:6px;border-radius:6px;font:12px monospace">GPS · waiting</a>
 </body>
 </html>

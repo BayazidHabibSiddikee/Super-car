@@ -1,0 +1,34 @@
+{
+  "0": {
+    "counts": {
+      "Roller": 96,
+      "Blade": 24,
+      "Fork": 192,
+      "Hub": 4,
+      "Pivot": 24,
+      "Axle": 96,
+      "Motor": 4,
+      "Shaft": 4
+    },
+    "objects": 486,
+    "narrow": 813,
+    "collisions": [],
+    "wheelMaterial_cm3": 180.15529432675137
+  },
+  "90": {
+    "counts": {
+      "Roller": 96,
+      "Blade": 24,
+      "Fork": 192,
+      "Hub": 4,
+      "Pivot": 24,
+      "Axle": 96,
+      "Motor": 4,
+      "Shaft": 4
+    },
+    "objects": 486,
+    "narrow": 797,
+    "collisions": [],
+    "wheelMaterial_cm3": 180.15529432675137
+  }
+}

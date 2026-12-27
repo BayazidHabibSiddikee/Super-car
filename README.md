@@ -1,3 +1,30 @@
+# Aqua V5 · Prototype B
+
+[Current FreeCAD assembly, printable wheels, steering and fit checks](aqua/prototype-b/README.md)
+
+The latest vehicle uses fixed rear paddles and conventional front steering for uninterrupted drive. Water performance still needs testing. The older roller design is archived below.
+
+# Aqua V5 · Prototype A
+
+[FreeCAD assemblies, independent motor PCB, test results and build notes](aqua/design/README.md)
+
+Open [road mode](aqua/design/Aqua0.FCStd) or [water mode](aqua/design/Aqua90.FCStd). The previous SCAD wheel is an early sketch. The separate cloud planner is simulation only. Read the engineering limitations before ordering parts. The legacy road order package below is unsuitable for Aqua.
+
+## Run the remote mission simulator
+
+Use Python 3.10+ from the repository root in a POSIX shell.
+
+    export AQUA_TOKEN="$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')"
+    python3 aqua/pilot.py
+
+Keep the generated token private. Retrieve it locally from the same shell environment and enter it in the dashboard at http://127.0.0.1:8787/. For a remote host, tunnel port 8787 over SSH or use an authenticated HTTPS reverse proxy. Keep the Python server on loopback. Use one operator per instance. Restart to clear the shared, in-memory mission.
+
+Connect, select a destination, then edit obstacles during motion. A* searches the simulated grid on each step. A blocked route holds position. Stop clears the goal. Closing the dashboard stops new ticks but retains the goal, so reconnecting can resume a simulated mission. This is classical AI planning with manually entered obstacles, no trained vision, live GPS steering or motor output.
+
+## Local GPS from V4
+
+Install TinyGPSPlus and use a 9600 baud NMEA receiver with 3.3 V logic. Proposed wiring uses receiver TX to ESP32-CAM U0R (GPIO3) and common ground. Confirm the board routing and receiver supply first. Disconnect receiver TX for flashing and isolate the programmer TX during operation. Logs now use 9600 baud. The controller displays recent coordinates over local Wi-Fi. Tapping them shares that position with OpenStreetMap and needs internet. No tracking history is stored. A fix expires after three seconds of receiver age plus transport latency. This is a wiring proposal with no revised PCB or bench validation.
+
 # Super-car FPV mechatronics prototype
 
 A small RC car design study connecting a printed chassis, custom KiCad electronics, an ESP32-CAM, battery charging, steering and motor control. The project is a prototype design package; a physical car has not been built or validated.

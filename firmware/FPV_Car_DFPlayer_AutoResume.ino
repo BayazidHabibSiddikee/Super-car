@@ -20,6 +20,8 @@
 #include "esp_camera.h"
 #include "esp_http_server.h"
 #include <WiFi.h>
+#include <TinyGPSPlus.h>
+TinyGPSPlus gps;
 #include <AsyncTCP.h>
 #include <ESPAsyncWebServer.h>
 #include <ArduinoJson.h>
@@ -428,8 +430,8 @@ void updateStatusLED() {
 // 12. SETUP
 // ==========================================
 void setup() {
-  Serial.begin(115200);
-  Serial.println("\n=== Supercar Firmware v2 (Production Quality) ===");
+  Serial.begin(9600, SERIAL_8N1, 3, 1); // UART0 RX from GNSS, TX for logs
+  Serial.println("\n=== Supercar GPS prototype ===");
 
   // Load persistent config
   loadConfig();
@@ -510,6 +512,8 @@ void setup() {
 // 13. MAIN LOOP (Non-Blocking)
 // ==========================================
 void loop() {
+  for (int budget=128; budget && Serial.available(); --budget)
+    gps.encode(Serial.read());
   // Feed watchdog
   esp_task_wdt_reset();
 
@@ -526,10 +530,17 @@ void loop() {
   if (millis() - lastTelemetryTime >= TELEMETRY_INTERVAL_MS) {
     lastTelemetryTime = millis();
     // Push telemetry to connected clients
-    StaticJsonDocument<128> doc;
+    StaticJsonDocument<384> doc;
     doc["V"] = nullptr;
     doc["LOW"] = nullptr;
-    char buf[128];
+    bool fresh = gps.location.isValid() && gps.location.age() < 3000;
+    doc["fix"] = fresh;
+    if (fresh) {
+      doc["lat"] = gps.location.lat();
+      doc["lon"] = gps.location.lng();
+      doc["ageMs"] = gps.location.age();
+    }
+    char buf[384];
     size_t n = serializeJson(doc, buf);
     if (ws.count() > 0) ws.textAll(buf, n);
   }
