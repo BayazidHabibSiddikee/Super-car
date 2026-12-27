@@ -18,7 +18,7 @@ The existing generic 2S pack description does not specify cell discharge rating,
 
 ## CAD reservation
 
-Both FreeCAD variants reserve a 42 × 26 mm, 9.5 mm tall motor-power stage inside an extended removable rear-wing pod. Four M2-class mounting holes and pod standoffs are modeled. The envelope is a layout reservation, not a component model or a completed board. The CAD audit must show clearance to the shell, battery, charger, audio modules and controller before this location is accepted.
+Both FreeCAD variants reserve a low-profile 42 × 26 mm motor-power board inside the chassis, above the speaker envelope and ahead of the ESP32-CAM board. Printed side ledges support a 4.8 mm board envelope; no electronics box is added outside the car body. This requires low-profile parts and edge solder pads instead of tall wire connectors. The envelope is only a fit reservation, not a component model or completed board. The CAD audit must show clearance to the shell, speaker, charger and controller before this location is accepted.
 
 ## Order gate
 

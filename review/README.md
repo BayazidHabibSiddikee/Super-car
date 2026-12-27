@@ -53,7 +53,7 @@ Gerbers and BOM in the fabricator's preview before placing a paid order.
 - `Enzo_single_motor.FCStd` — one powered rear bay and one passive axle.
 - `Enzo_FPV_v4.py` — source generator for both variants.
 
-The models contain simplified motor, battery, ESP32-CAM, OV2640, charger and 12 V motor-power-stage envelopes. The new 42 × 26 mm power-stage location is only a fit reservation, not a completed PCB. MH-M18 and JQ6500-16P module envelopes are located in the removable rear-wing pod; the speaker/enclosure remains a concept. These are external modules, not populated on the previous PCB. Exact variants and audio wiring need review before powering the car.
+The models contain simplified motor, battery, ESP32-CAM, OV2640, charger and 12 V motor-power-stage envelopes. The low-profile 42 × 26 mm power-stage location inside the chassis is only a fit reservation, not a completed PCB. MH-M18 and JQ6500-16P module envelopes are located in the compact removable rear-wing pod; the speaker/enclosure remains a concept. These are external modules, not populated on the previous PCB. Exact variants and audio wiring need review before powering the car.
 The ESP32-CAM uses the 8.5 mm socket-header housing height in the fit model;
 the modeled board-to-shell clearance is about 2.1 mm. Verify it with the exact
 ESP32-CAM module and printed body before final assembly.

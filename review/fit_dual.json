@@ -54,29 +54,29 @@
       "Windshield_Glass": 5.668,
       "Side_Glass_R": 12.543,
       "Side_Glass_L": 12.543,
-      "Rear_Audio_Wing_Service_Cap": 11.871,
+      "Rear_Audio_Wing_Service_Cap": 45.29,
       "Body_Shell": 2.174
     },
     "Socket_J1": {
       "Windshield_Glass": 12.033,
       "Side_Glass_R": 36.701,
       "Side_Glass_L": 15.413,
-      "Rear_Audio_Wing_Service_Cap": 29.189,
+      "Rear_Audio_Wing_Service_Cap": 63.764,
       "Body_Shell": 10.5
     },
     "Socket_J2": {
       "Windshield_Glass": 12.033,
       "Side_Glass_R": 15.413,
       "Side_Glass_L": 36.701,
-      "Rear_Audio_Wing_Service_Cap": 29.189,
+      "Rear_Audio_Wing_Service_Cap": 63.764,
       "Body_Shell": 10.5
     },
     "Motor_12V_Boost_Driver_Stage_42x26_Envelope": {
-      "Windshield_Glass": 50.681,
-      "Side_Glass_R": 25.308,
-      "Side_Glass_L": 25.308,
-      "Rear_Audio_Wing_Service_Cap": 2.5,
-      "Body_Shell": 0.0
+      "Windshield_Glass": 46.942,
+      "Side_Glass_R": 17.273,
+      "Side_Glass_L": 17.273,
+      "Rear_Audio_Wing_Service_Cap": 14.983,
+      "Body_Shell": 1.018
     }
   },
   "esp32_rear_shift_check_mm": {

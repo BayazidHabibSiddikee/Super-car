@@ -9,7 +9,7 @@
 - The dual- and single-motor FreeCAD assemblies have been regenerated with zero reported solid intersections. MH-M18 and JQ6500-16P envelopes now sit in the removable rear-wing pod with a lead passage. They are external modules, not populated on the current PCB; verify exact variants, heights, pin layouts and retention. The firmware audio sketch targets DFPlayer and is not a verified driver for these modules.
 - The ESP32-CAM fit placeholder has about 2.17 mm model clearance to the shell using the listed 8.5 mm Würth socket housing. Confirm the exact module, pins, shell and camera cable physically.
 - The charger daughterboard is modeled inside the rear lower cavity with USB-C facing rearward. The IP2326 and boost inductor use CAD envelopes because their STEP models are unavailable locally. Verify real component height, port seating, cable access and board retention.
-- A 42 × 26 mm envelope and four mounting standoffs are now reserved in both CAD variants for a 2S-to-12 V boost/two-driver board. This is only a mechanical placeholder; there is no routed KiCad design or fabrication package for it yet.
+- A low-profile 42 × 26 mm envelope is reserved inside both chassis variants for a 2S-to-12 V boost/two-driver board. This is only a mechanical placeholder; there is no routed KiCad design or fabrication package for it yet.
 
 ## Before spending on boards
 
