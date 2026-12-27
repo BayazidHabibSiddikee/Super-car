@@ -223,13 +223,15 @@ def build_body():
     # engine-cover louvers over the speaker
     for sy in (24.0, 29.0, 34.0, 39.0, 44.0):
         shell = shell.cut(box(-14, 14, sy, sy + 2.6, 30, 60))
-    # body screw bosses (M2 from below through the chassis wings)
+    # Body screw bosses (M2 from below through the chassis crossmembers).
+    # Keep these inboard so the screw axes sit over the chassis footprint
+    # instead of hanging near the outer edge of the side shell.
     for sg in (-1, 1):
         for yc in (84.0, 128.0):
-            xa, xb = sorted((sg * 31.0, sg * 41.5))
+            xa, xb = sorted((sg * 29.0, sg * 38.5))
             boss = box(xa, xb, yc - 5, yc + 5, 5.5, 12.0)
             shell = shell.fuse(boss)
-            shell = shell.cut(cyl(0.9, 6, sg * 34.5, yc, 5.5))
+            shell = shell.cut(cyl(0.9, 6, sg * 31.5, yc, 5.5))
     # The rockers and wing are structural parts of the printed shell. Fuse
     # them so the model represents one body instead of overlapping objects.
     for name in ("Rocker_Side_R", "Rocker_Side_L", "Rear_Racing_Wing"):
@@ -311,7 +313,7 @@ def build_chassis():
     # body-screw holes
     for sg in (-1, 1):
         for yc in (84.0, 128.0):
-            ch = ch.cut(cyl(1.1, 4, sg * 34.5, yc, 3.0))
+            ch = ch.cut(cyl(1.1, 4, sg * 31.5, yc, 3.0))
     add(g_chas, "Chassis", ch, (0.25, 0.25, 0.3))
 
 # ---------------------------------------------------------------- steering
