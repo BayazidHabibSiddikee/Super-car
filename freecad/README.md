@@ -31,3 +31,8 @@ Regenerate from the project root with FreeCAD 1.x:
 SUPERCAR_VARIANT=dual FreeCADCmd -c "exec(open('freecad/Enzo_FPV_v4.py').read())"
 SUPERCAR_VARIANT=single FreeCADCmd -c "exec(open('freecad/Enzo_FPV_v4.py').read())"
 ```
+
+Both variants also reserve four mounting posts for a 42 × 26 mm, 9.5 mm tall
+2S-to-12 V boost and dual-H-bridge board inside an extended, removable rear-wing
+pod. This is a mechanical placeholder only. The legacy PCB contains a DRV8833
+and is not suitable for the selected 12 V motor architecture.

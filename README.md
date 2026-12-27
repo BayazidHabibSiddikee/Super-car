@@ -31,20 +31,20 @@ A small RC car design study connecting a printed chassis, custom KiCad electroni
 
 ## Current order files
 
-- [Generic order package](review/supercar_generic_order_package.zip)
+- [Previous PCB package (HOLD; not for the 12 V design)](review/README.md)
 - [Order checklist](docs/PROTOTYPE_ORDER_CHECKLIST.md)
 - [Current review notes](review/README.md)
 - [Dual-motor FreeCAD model](review/Enzo_dual_motor.FCStd)
 - [Single-motor FreeCAD model](review/Enzo_single_motor.FCStd)
 
-**Order hold:** do not fabricate or power the old 46 × 32 mm v2 PCB. For the current main board and 2S charger, do not place a powered or production order until the fit and electrical review gates in the checklist are closed. The FreeCAD design now puts the MH-M18 and JQ6500 modules in a removable rear-wing pod, clear of the main PCB. They remain external modules, not parts on the current KiCad board; verify the exact variants and design their wiring before any powered build. Physical dry-fit and electrical review are still required.
+**Order hold:** the current KiCad order package is not valid for the selected 12 V motors. It contains a DRV8833 motor stage and no 12 V boost converter. Keep the 2S battery selection and design a 12 V boost rail with two higher-voltage H-bridges before ordering. The new architecture and CAD fit reservation are documented in [the 12 V power design](docs/POWER_ARCHITECTURE_12V.md); the exact motor and pack/BMS current rating still need confirmation. The FreeCAD design also keeps the MH-M18 and JQ6500 modules in a removable rear-wing pod.
 
 ## Current design
 
 - Integrated main PCB plus a separate USB-C 2S charger daughterboard.
 - ESP32-CAM plugs into the two 1 × 8 headers J1 and J2; its camera cable routes to the roof pod.
 - Charger board is modeled in the rear lower cavity with USB-C facing the rear. It is set for 500 mA charging and expects a separate 100 kΩ B4100 pack thermistor.
-- Battery is a protected and balanced two-cell 18650 2S pack. The main PCB is not a BMS.
+- Battery selection is a protected and balanced two-cell 18650 2S pack. The main PCB is not a BMS. A 2S-to-12 V motor boost stage is required and not yet designed.
 - Dual-motor and single-motor FreeCAD variants are both retained.
 - MH-M18 and JQ6500 audio-module envelopes are in a removable rear-wing pod; the electrical interface remains a separate review item.
 

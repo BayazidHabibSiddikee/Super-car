@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # Ferrari Enzo FPV RC car  --  v4 FIT STUDY (body, glass, camera, lamps, chassis, steering, wheels, electronics, audio)   FreeCAD 1.x macro
-# Scale ~1:22.4 (210 x 91 x 51.5 mm) so that 34 mm off-the-shelf N20 wheels are scale-correct.
+# Scale ~1:22.4 (210 x 91 x 68 mm incl. raised rear pod) so that 34 mm off-the-shelf N20 wheels are scale-correct.
 # Axes: X = left/right, Y = rear(0) -> nose(210), Z = up (ground = 0).
 import math, csv, os
 import FreeCAD as App
@@ -172,22 +172,34 @@ def build_body():
     # Hollow raised racing-wing pod carries the two audio boards in a service bay.
     # Base is open upward; the separate cap is removable after four M2 screws.
     wing = box(-36.5,36.5,3,25,39,44.5)
+    wing = wing.fuse(box(-36.5,36.5,24.5,63,44.0,49.5))
     wing = wing.cut(box(-26,26,4,24,40,44.6))
+    wing = wing.cut(box(-26,26,25.5,62,45.5,49.6))
+    # Four low posts support the boost and dual-H-bridge PCB in the rear pod.
+    for sx in (-18,18):
+        for sy in (37,57):
+            wing = wing.fuse(cyl(2.6,6.5,sx,sy,44.5))
+            wing = wing.cut(cyl(1.1,6.7,sx,sy,44.4))
     for sx in (-31,31):
-        for sy in (6,22):
-            boss = cyl(2.5,4.5,sx,sy,40,(0,0,1))
-            wing = wing.fuse(boss)
-            wing = wing.cut(cyl(0.8,5,sx,sy,40,(0,0,1)))
+        for sy in (6,22,45,60):
+            z0 = 44.5 if sy < 25 else 49.5
+            h = 7.5 if sy < 25 else 2.5
+            wing = wing.fuse(cyl(2.5,h,sx,sy,z0))
+            wing = wing.cut(cyl(0.8,5,sx,sy,z0))
     for sg in (-1,1):
         wing = wing.fuse(box(sg*34-2,sg*34+2,10,15,31,42))
         wing = wing.fuse(box(sg*39-1.5,sg*39+1.5,4,23,38,46))
+        wing = wing.fuse(box(sg*34-2,sg*34+2,31,36,34,49.5))
+        exa,exb = sorted((sg*36-1.5,sg*36+1.5))
+        wing = wing.fuse(box(exa,exb,27,62,44,52))
     wing = wing.cut(box(-1.5,1.5,6,22,38.9,40.1))
+    wing = wing.cut(box(-2,2,34,60,44.4,49.6))
     add(g_body,"Rear_Racing_Wing",wing,(0.10,0.12,0.15))
-    cap = box(-37,37,2.5,25.5,44.5,52)
-    cap = cap.cut(box(-26,26,3.5,24.5,44.5,50.5))
+    cap = box(-37,37,2.5,63.5,52,68)
+    cap = cap.cut(box(-26,26,3.5,62.5,52,66.5))
     for sx in (-31,31):
-        for sy in (6,22):
-            cap = cap.cut(cyl(1.1,8,sx,sy,44.5,(0,0,1)))
+        for sy in (6,22,45,60):
+            cap = cap.cut(cyl(1.1,16,sx,sy,52,(0,0,1)))
     add(g_body,"Rear_Audio_Wing_Service_Cap",cap,(0.12,0.15,0.19))
 
     # headlights: pocket + rebate + 0.5 mm lens flush with the 32.7 deg fender slope, 5 mm LED bore pointing +Y
@@ -236,7 +248,7 @@ def build_body():
         doc.removeObject(name)
     shell = shell.removeSplitter()
     if not shell.isValid() or len(shell.Solids) != 1:
-        raise ValueError("Body shell and integrated trim do not form one valid solid")
+        raise ValueError("Body shell and integrated trim must be one valid solid; solids=%d" % len(shell.Solids))
     add(g_body, "Body_Shell", shell, (0.85, 0.08, 0.08))
 
     ex = None
@@ -404,6 +416,15 @@ def build_electronics_ref():
     # KiCad's local model library lacks these two packages; add body envelopes.
     add(g_elec, "IP2326_QFN24_Envelope", box(-2,2,16,20,10.6,11.8), (0.15,0.15,0.18), 0)
     add(g_elec, "Boost_Inductor_7345_Envelope", box(5.35,12.65,14.35,21.65,10.6,16.6), (0.18,0.18,0.2), 0)
+    # Reserved footprint for the new 2S-to-12V motor-power daughterboard.
+    # The 42 x 26 mm envelope occupies the extended, removable rear-wing pod.
+    # It remains a fit placeholder until the boost/H-bridge PCB is routed.
+    motor_stage = box(-21,21,34,60,51,60.5)
+    for sx in (-18,18):
+        for sy in (37,57):
+            motor_stage = motor_stage.cut(cyl(1.1, 9.5, sx, sy, 51))
+    add(g_elec, "Motor_12V_Boost_Driver_Stage_42x26_Envelope", motor_stage,
+        (0.75,0.35,0.08), 20)
     add(g_elec, "ESP32CAM_Board_Ref", box(-13.5, 13.5, 70.75, 111.25, pcb_z+8.5, pcb_z+13.5), (0.1, 0.1, 0.1), 0)
     # Common board envelopes sit in the removable rear-wing pod, not over the main PCB.
     add(g_elec, "MH_M18_Ref", box(-25,-2,5,21,40,45), (0.5,0.2,0.2), 0)
@@ -502,8 +523,9 @@ def audit():
                 results["intersections"].append([a,b,round(volume,5)])
         except Exception as e:
             results["failed"].append([a,b,str(e)])
-    shell_targets = [n for n in PARTS if n == "Body_Shell" or "Glass" in n]
-    for module in ("ESP32CAM_Board_Ref", "Socket_J1", "Socket_J2"):
+    shell_targets = [n for n in PARTS if n == "Body_Shell" or "Glass" in n or n == "Rear_Audio_Wing_Service_Cap"]
+    for module in ("ESP32CAM_Board_Ref", "Socket_J1", "Socket_J2",
+                   "Motor_12V_Boost_Driver_Stage_42x26_Envelope"):
         results["clearances_mm"][module] = {}
         for target in shell_targets:
             try:

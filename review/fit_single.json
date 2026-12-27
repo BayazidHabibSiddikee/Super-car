@@ -39,6 +39,7 @@
     "USB_C_2S_Charger_Assembly_Ref": 173,
     "IP2326_QFN24_Envelope": 1,
     "Boost_Inductor_7345_Envelope": 1,
+    "Motor_12V_Boost_Driver_Stage_42x26_Envelope": 1,
     "ESP32CAM_Board_Ref": 1,
     "MH_M18_Ref": 1,
     "JQ6500_16P_Ref": 1,
@@ -55,19 +56,29 @@
       "Windshield_Glass": 5.668,
       "Side_Glass_R": 12.543,
       "Side_Glass_L": 12.543,
+      "Rear_Audio_Wing_Service_Cap": 11.871,
       "Body_Shell": 2.174
     },
     "Socket_J1": {
       "Windshield_Glass": 12.033,
       "Side_Glass_R": 36.701,
       "Side_Glass_L": 15.413,
+      "Rear_Audio_Wing_Service_Cap": 29.189,
       "Body_Shell": 10.5
     },
     "Socket_J2": {
       "Windshield_Glass": 12.033,
       "Side_Glass_R": 15.413,
       "Side_Glass_L": 36.701,
+      "Rear_Audio_Wing_Service_Cap": 29.189,
       "Body_Shell": 10.5
+    },
+    "Motor_12V_Boost_Driver_Stage_42x26_Envelope": {
+      "Windshield_Glass": 50.681,
+      "Side_Glass_R": 25.308,
+      "Side_Glass_L": 25.308,
+      "Rear_Audio_Wing_Service_Cap": 2.5,
+      "Body_Shell": 0.0
     }
   },
   "esp32_rear_shift_check_mm": {
