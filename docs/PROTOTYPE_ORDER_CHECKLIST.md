@@ -17,7 +17,7 @@
 - [ ] Confirm the purchased MH-M18/JQ6500-16P variants fit the rear-wing pod and that the screw cap, lead passage and speaker fit physically.
 - [ ] Design and review the audio power, module wiring, output selection/mixing, amplifier, speaker and firmware interface. The current PCB has no module-specific audio connector; do not tie module outputs together, power from an assumed pinout, or treat the DFPlayer sketch as JQ6500 support.
 - [ ] Print or mock up the unpowered chassis, shell and electronics deck. Close the shell without force and check the PCB, modules, ESP32-CAM headers, glass, camera ribbon bend, fasteners, steering and USB-C plug access.
-- [ ] Source the exact 12 V N20 motor and verify its speed, stall current, shaft and gearbox dimensions against the driver and mechanical mounts. The reference 300 RPM 50:1 medium-power example lists 0.82 A maximum current; “N20” alone is not a specification.
+- [ ] Buy the selected 12 V NFP-GM1024-N20 35-type, 50:1 motor and verify its 0.45 A stall current, 3 mm shaft, gearbox body and shaft length against the actual shipment. “N20” alone is not a specification.
 - [ ] Confirm the pack is a protected and balanced 2S pack made from two 18650 cells, with two power output wires. Confirm pack dimensions and lead polarity. Attach the separate 100 kΩ B4100 thermistor to the pack.
 - [ ] Confirm the pack and BMS allow at least 5 A continuous discharge and the required motor-start pulse. Verify cell model, low-voltage cutoff, fuse and connector ratings.
 - [ ] Have a qualified PCB designer review the charger, thermistor and pack as a system. Charge with the vehicle switched off. Do not connect loose cells directly or substitute a single-cell charger.

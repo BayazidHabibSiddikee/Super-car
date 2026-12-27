@@ -37,7 +37,7 @@ A small RC car design study connecting a printed chassis, custom KiCad electroni
 - [Dual-motor FreeCAD model](review/Enzo_dual_motor.FCStd)
 - [Single-motor FreeCAD model](review/Enzo_single_motor.FCStd)
 
-**Order hold:** the current KiCad order package is not valid for the selected 12 V motors. It contains a DRV8833 motor stage and no 12 V boost converter. Keep the 2S battery selection and design a 12 V boost rail with two higher-voltage H-bridges before ordering. The new architecture and CAD fit reservation are documented in [the 12 V power design](docs/POWER_ARCHITECTURE_12V.md); the exact motor and pack/BMS current rating still need confirmation. The FreeCAD design also keeps the MH-M18 and JQ6500 modules in a removable rear-wing pod.
+**Order hold:** the current KiCad order package is not valid for the selected 12 V motors. It contains a DRV8833 motor stage and no 12 V boost converter. The motor variant is now specified, and both FreeCAD models reserve a clear, serviceable pod for the new power board. The 2S pack still needs a verified 5 A BMS rating, and the replacement boost/driver PCB has not been routed yet. See [the 12 V power design](docs/POWER_ARCHITECTURE_12V.md).
 
 ## Current design
 
