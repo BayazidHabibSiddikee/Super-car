@@ -18,7 +18,7 @@ The existing generic 2S pack description does not specify cell discharge rating,
 
 ## CAD reservation
 
-Both FreeCAD variants reserve a low-profile 42 × 26 mm motor-power board inside the chassis, above the speaker envelope and ahead of the ESP32-CAM board. Printed side ledges support a 4.8 mm board envelope; no electronics box is added outside the car body. This requires low-profile parts and edge solder pads instead of tall wire connectors. The envelope is only a fit reservation, not a component model or completed board. The CAD audit must show clearance to the shell, speaker, charger and controller before this location is accepted.
+Both FreeCAD variants reserve a low-profile 42 × 26 mm motor-power board inside the chassis, above the speaker envelope and ahead of the ESP32-CAM board. Printed side ledges support a 4.8 mm board envelope; no electronics box is added outside the car body. The chassis belly is now open around the rear service area and uses a 40 × 75 mm battery floor with strap slots and pack guides. This requires low-profile parts and edge solder pads instead of tall wire connectors. The envelope is only a fit reservation, not a component model or completed board. The CAD audit must show clearance to the shell, speaker, charger and controller before this location is accepted.
 
 ## Order gate
 

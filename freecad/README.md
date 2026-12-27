@@ -34,5 +34,10 @@ SUPERCAR_VARIANT=single FreeCADCmd -c "exec(open('freecad/Enzo_FPV_v4.py').read(
 
 Both variants reserve a low-profile 42 × 26 mm, 4.8 mm tall 2S-to-12 V
 boost and dual-H-bridge board inside the chassis, under the body shell. Printed
-edge ledges and end clips retain this placeholder. The legacy PCB contains a
+side ledges support this placeholder. The legacy PCB contains a
 DRV8833 and is not suitable for the selected 12 V motor architecture.
+
+The rear wing keeps a smaller, tapered removable fairing over the two audio
+modules. It covers their boards and allows service access; the chassis belly
+uses side rails and a strapped battery tray instead of a continuous full-width
+plate.

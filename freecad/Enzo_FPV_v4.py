@@ -172,18 +172,21 @@ def build_body():
     # Compact rear racing wing carries the two audio boards in a removable pod.
     wing = box(-36.5,36.5,3,25,39,44.5)
     wing = wing.cut(box(-26,26,4,24,40,44.6))
-    for sx in (-31,31):
+    for sx in (-28,28):
         for sy in (6,22):
-            wing = wing.fuse(cyl(2.5,4.5,sx,sy,40))
+            wing = wing.fuse(cyl(2.3,4.5,sx,sy,40))
             wing = wing.cut(cyl(0.8,5,sx,sy,40))
     for sg in (-1,1):
         wing = wing.fuse(box(sg*34-2,sg*34+2,10,15,31,42))
         wing = wing.fuse(box(sg*39-1.5,sg*39+1.5,4,23,38,46))
     wing = wing.cut(box(-1.5,1.5,6,22,38.9,40.1))
     add(g_body,"Rear_Racing_Wing",wing,(0.10,0.12,0.15))
-    cap = box(-37,37,2.5,25.5,44.5,52)
+    cap = box(-31,31,2.5,25.5,44.5,52)
+    top_edges = [e for e in cap.Edges if e.Vertexes and
+                 all(abs(v.Point.z - 52.0) < 1e-6 for v in e.Vertexes)]
+    cap = cap.makeChamfer(1.5, top_edges)
     cap = cap.cut(box(-26,26,3.5,24.5,44.5,50.5))
-    for sx in (-31,31):
+    for sx in (-28,28):
         for sy in (6,22):
             cap = cap.cut(cyl(1.1,8,sx,sy,44.5,(0,0,1)))
     add(g_body,"Rear_Audio_Wing_Service_Cap",cap,(0.12,0.15,0.19))
@@ -246,12 +249,25 @@ def build_body():
 
 # ---------------------------------------------------------------- chassis
 def build_chassis():
-    parts = [box(-26, 26, 40, 150, PLATE_Z0, PLATE_Z1),
+    # Longitudinal side rails, a battery-only floor, and crossmembers replace
+    # the former full-width belly plate. The open rear bay stays serviceable.
+    parts = [box(-26, -20, 40, 150, PLATE_Z0, PLATE_Z1),
+             box(20, 26, 40, 150, PLATE_Z0, PLATE_Z1),
              box(-22, 22, 14, 40, PLATE_Z0, PLATE_Z1),
-             box(-21, 21, 150, 205, PLATE_Z0, PLATE_Z1)]
-    for y0, y1 in ((79, 89), (123, 133)):
+             box(-21, 21, 150, 205, PLATE_Z0, PLATE_Z1),
+             box(-20, 20, 62, 137, PLATE_Z0, PLATE_Z1)]
+    for y0, y1 in ((84, 89), (127, 132)):
         parts.append(box(-36, 36, y0, y1, PLATE_Z0, PLATE_Z1))
     ch = fuse_all(parts)
+    # Pack guides leave 2 mm around the nominal 36 x 68 mm 2S pack envelope.
+    for sg in (-1, 1):
+        xa, xb = sorted((sg * 19.0, sg * 21.0))
+        ch = ch.fuse(box(xa, xb, 62.0, 137.0, PLATE_Z1, 23.8))
+    ch = ch.fuse(box(-20,20,62,64,PLATE_Z1,23.8))
+    ch = ch.fuse(box(-20,20,132,134,PLATE_Z1,23.8))
+    # Two pass-through slots for reusable battery straps.
+    for y0,y1 in ((72,80),(116,124)):
+        ch = ch.cut(box(-18.5,18.5,y0,y1,PLATE_Z0-0.1,PLATE_Z1+0.1))
     # Low-profile motor power board mounts inside the rear cabin above the
     # speaker and ahead of the ESP32-CAM. Slim side brackets clear the motor
     # cans and rear tyres; their ledges support the board at its long edges.
